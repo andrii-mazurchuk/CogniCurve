@@ -1,0 +1,108 @@
+{
+  "chance": {
+    "expanding": {
+      "all": {
+        "median_r": 0.046,
+        "mean_r": -0.005,
+        "share_r_gt_0.5": 0.162
+      },
+      "long": {
+        "median_r": 0.045,
+        "mean_r": 0.051,
+        "share_r_gt_0.5": 0.075
+      }
+    },
+    "whole": {
+      "all": {
+        "median_r": 0.053,
+        "mean_r": 0.017,
+        "share_r_gt_0.5": 0.183
+      },
+      "long": {
+        "median_r": -0.003,
+        "mean_r": 0.065,
+        "share_r_gt_0.5": 0.038
+      }
+    }
+  },
+  "runs": [
+    {
+      "z": "whole",
+      "train_on": "all",
+      "features": "time",
+      "target": "raw",
+      "cv": {
+        "all": {
+          "n": 40,
+          "median_r": 0.086,
+          "mean_r": 0.06,
+          "share_r_gt_0.5": 0.25,
+          "median_r2_smooth": -0.057
+        },
+        "long": {
+          "n": 14,
+          "median_r": 0.006,
+          "mean_r": -0.032,
+          "share_r_gt_0.5": 0.0,
+          "median_r2_smooth": -0.066
+        }
+      },
+      "test": {
+        "all": {
+          "n": 47,
+          "median_r": 0.135,
+          "mean_r": 0.121,
+          "share_r_gt_0.5": 0.34,
+          "median_r2_smooth": 0.004
+        },
+        "long": {
+          "n": 16,
+          "median_r": -0.161,
+          "mean_r": -0.052,
+          "share_r_gt_0.5": 0.125,
+          "median_r2_smooth": -0.102
+        }
+      },
+      "seconds": 1.7
+    },
+    {
+      "z": "whole",
+      "train_on": "all",
+      "features": "brain_roll",
+      "target": "smooth60",
+      "cv": {
+        "all": {
+          "n": 40,
+          "median_r": 0.083,
+          "mean_r": 0.047,
+          "share_r_gt_0.5": 0.25,
+          "median_r2_smooth": -0.195
+        },
+        "long": {
+          "n": 14,
+          "median_r": 0.085,
+          "mean_r": 0.09,
+          "share_r_gt_0.5": 0.143,
+          "median_r2_smooth": -0.078
+        }
+      },
+      "test": {
+        "all": {
+          "n": 47,
+          "median_r": -0.023,
+          "mean_r": 0.042,
+          "share_r_gt_0.5": 0.255,
+          "median_r2_smooth": -0.206
+        },
+        "long": {
+          "n": 16,
+          "median_r": -0.055,
+          "mean_r": -0.057,
+          "share_r_gt_0.5": 0.0,
+          "median_r2_smooth": -0.1
+        }
+      },
+      "seconds": 3.8
+    }
+  ]
+}

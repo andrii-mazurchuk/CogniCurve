@@ -34,6 +34,7 @@ Outputs (data/build/<mode>/):
 Usage:
     uv run pipeline/build_dataset.py --mode faithful
     uv run pipeline/build_dataset.py --mode clean
+    uv run pipeline/build_dataset.py --mode clean --z whole   # -> data/build/clean_whole/
 """
 import argparse
 from pathlib import Path
@@ -85,7 +86,7 @@ def zscore(df: pd.DataFrame, expanding: bool) -> pd.DataFrame:
 
 def split(df: pd.DataFrame, split_file: Path):
     s = pd.read_csv(split_file).set_index("lecture_id")
-    cols = ["lecture_id"] + FEATURES + [TARGET]
+    cols = ["lecture_id", "second", "band", "duration_s"] + FEATURES + [TARGET]
     out = {}
     for name in ["train", "test"]:
         copies = df.lecture_id.map(s[f"{name}_copies"]).fillna(0).astype(int)
@@ -96,12 +97,14 @@ def split(df: pd.DataFrame, split_file: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["faithful", "clean"], default="faithful")
+    ap.add_argument("--z", choices=["expanding", "whole"], default="expanding",
+                    help="expanding = Dataiku behaviour (causal); whole = whole-lecture mean/std")
     args = ap.parse_args()
     faithful = args.mode == "faithful"
 
-    df = zscore(load(dedup=not faithful), expanding=True)
+    df = zscore(load(dedup=not faithful), expanding=args.z == "expanding")
 
-    out_dir = ROOT / "data" / "build" / args.mode
+    out_dir = ROOT / "data" / "build" / (args.mode + ("" if args.z == "expanding" else f"_{args.z}"))
     out_dir.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_dir / "analytical.csv", index=False)
     for name, part in split(df, ROOT / "splits" / f"{args.mode}.csv").items():
