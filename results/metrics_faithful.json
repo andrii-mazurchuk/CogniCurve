@@ -1,0 +1,74 @@
+{
+  "ridge": {
+    "r2": 0.0036975885520939,
+    "mae": 0.4076588350921497,
+    "rmse": 0.5596699789622687,
+    "fit_seconds": 1.1,
+    "train_rows": 666551,
+    "test_rows": 92473,
+    "sample": null,
+    "reported_r2": 0.004
+  },
+  "xgb": {
+    "r2": 0.20319367739566807,
+    "mae": 0.3142092829409774,
+    "rmse": 0.5005100550782087,
+    "fit_seconds": 5.5,
+    "train_rows": 666551,
+    "test_rows": 92473,
+    "sample": null,
+    "importance": {
+      "second_normalized": 0.18228986859321594,
+      "nlp_windowed": 0.12614460289478302,
+      "stg_activation_z": 0.11772637069225311,
+      "broca_activation_z": 0.10557741671800613,
+      "dlPFC_activation_z": 0.10103557258844376,
+      "dmn_activation_z": 0.10012414306402206,
+      "global_activation_z": 0.09680386632680893,
+      "insula_activation_z": 0.09321614354848862,
+      "mPFC_z": 0.07708201557397842
+    }
+  },
+  "rf": {
+    "r2": 0.2934147577867109,
+    "mae": 0.2640585171202069,
+    "rmse": 0.47132307475824403,
+    "fit_seconds": 670.8,
+    "train_rows": 666551,
+    "test_rows": 92473,
+    "sample": null,
+    "reported_r2": 0.285,
+    "importance": {
+      "second_normalized": 0.30470046532405043,
+      "nlp_windowed": 0.14568105944590706,
+      "stg_activation_z": 0.09332964243558925,
+      "dlPFC_activation_z": 0.08995541215768992,
+      "broca_activation_z": 0.08655121395381359,
+      "dmn_activation_z": 0.07852465953365158,
+      "global_activation_z": 0.07226710709535816,
+      "insula_activation_z": 0.0705119663140158,
+      "mPFC_z": 0.058478473739924264
+    }
+  },
+  "gbt": {
+    "r2": 0.19267461581855094,
+    "mae": 0.32982023028731117,
+    "rmse": 0.5038029717691904,
+    "fit_seconds": 1795.2,
+    "train_rows": 666551,
+    "test_rows": 92473,
+    "sample": null,
+    "reported_r2": 0.192,
+    "importance": {
+      "second_normalized": 0.329401906229164,
+      "nlp_windowed": 0.16506948578332617,
+      "dlPFC_activation_z": 0.08423488703504442,
+      "stg_activation_z": 0.08365911330534001,
+      "broca_activation_z": 0.07369739300182054,
+      "dmn_activation_z": 0.07285020432602388,
+      "global_activation_z": 0.07174063283849504,
+      "insula_activation_z": 0.06224824505827287,
+      "mPFC_z": 0.05709813242251315
+    }
+  }
+}

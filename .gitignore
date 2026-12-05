@@ -85,3 +85,6 @@ generators/extract_pdf_images.py
 
 # Local data tiers (source / golden / build) — fetched from HF, never committed
 data/*/
+
+# Large prediction dumps (regenerate with pipeline/train.py)
+results/pred_*.csv
