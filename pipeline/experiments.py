@@ -18,7 +18,8 @@ Grid (XGBoost, moderately regularised):
     z        expanding (Dataiku) | whole (whole-lecture z)   -> data/build/clean{,_whole}
     train_on all lectures | long (>= 30 min)
     features time | brain | orig (report's 9) | brain_roll (brain + 60 s / 300 s rolling means)
-    target   raw | smooth60 (train on 60 s smoothed label)
+    target   raw (smooth60 = train on 60 s smoothed label: available, no gain in run 1)
+    label    multimodal_label | gpt2_perplexity_z | visual_complexity_z
 
 Selection uses 5-fold GroupKFold CV on train lectures; test lectures are reported
 alongside. Evaluation is on long test lectures (the use case) and on all.
@@ -45,6 +46,9 @@ ON_KAGGLE = Path("/kaggle/input").exists()
 ROI_Z = ["mPFC_z", "dlPFC_activation_z", "broca_activation_z", "stg_activation_z",
          "dmn_activation_z", "insula_activation_z", "global_activation_z"]
 TARGET, SMOOTH_EVAL, LONG_MIN = "multimodal_label", 300, 30
+# multimodal_label = 0.5 * gpt2_perplexity_z + 0.5 * visual_complexity_z; brain ROIs correlate
+# with the two halves in opposite directions, so each half is also tried as a target on its own.
+LABELS = ["multimodal_label", "gpt2_perplexity_z", "visual_complexity_z"]
 
 
 def data_dir() -> Path:
@@ -142,7 +146,17 @@ def run(train, test, feats, target, train_on, quick):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--labels", nargs="+", default=LABELS)
     args = ap.parse_args()
+    for label in args.labels:
+        run_label(label, args)
+
+
+def run_label(label, args):
+    global TARGET
+    TARGET = label
+    suffix = "" if label == "multimodal_label" else "_" + label.removesuffix("_z")
+    print(f"=== label: {label}")
     out_dir = Path("/kaggle/working/results") if ON_KAGGLE else ROOT / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     print("gpu:", gpu())
@@ -158,7 +172,7 @@ def main():
 
     report = {"chance": {z: chance(te) for z, (_, te) in data.items()}, "runs": []}
     print("chance:", json.dumps(report["chance"]))
-    grid = list(itertools.product(["expanding", "whole"], ["all", "long"], FEATURES, ["raw", "smooth60"]))
+    grid = list(itertools.product(["expanding", "whole"], ["all", "long"], FEATURES, ["raw"]))
     if args.quick:
         grid = [("whole", "all", "time", "raw"), ("whole", "all", "brain_roll", "smooth60")]
     best, best_key = None, -np.inf
@@ -175,7 +189,7 @@ def main():
               f" | {rec['seconds']}s")
         if fset != "time" and cv["long"]["median_r"] > best_key:
             best_key, best = cv["long"]["median_r"], (rec, pred, te, m, FEATURES[fset])
-        (out_dir / "experiments.json").write_text(json.dumps(report, indent=2))
+        (out_dir / f"experiments{suffix}.json").write_text(json.dumps(report, indent=2))
 
     # Arcs for the review artifact: best config vs time-only baseline, per test lecture (minute grid)
     rec, pred, te, m, feats = best
@@ -195,7 +209,7 @@ def main():
                      "r": round(sm[TARGET].corr(sm["pred"]), 3),
                      "r_time_only": round(sm[TARGET].corr(sm["time_pred"]), 3)})
     imp = dict(sorted(zip(feats, map(float, m.feature_importances_)), key=lambda kv: -kv[1]))
-    (out_dir / "arcs.json").write_text(json.dumps({"config": {k: rec[k] for k in ["z", "train_on", "features", "target"]},
+    (out_dir / f"arcs{suffix}.json").write_text(json.dumps({"config": {k: rec[k] for k in ["z", "train_on", "features", "target"]},
                                                    "importance": imp, "lectures": arcs}, indent=1))
     print("best:", {k: rec[k] for k in ["z", "train_on", "features", "target"]}, "test:", rec["test"])
 

@@ -1,0 +1,35 @@
+{
+ "gpt2_perplexity_z": {
+  "mPFC_z": 0.139,
+  "dlPFC_activation_z": 0.079,
+  "broca_activation_z": 0.126,
+  "stg_activation_z": -0.01,
+  "dmn_activation_z": 0.109,
+  "insula_activation_z": 0.115,
+  "global_activation_z": 0.065,
+  "nlp_windowed": 0.094,
+  "second_normalized": 0.09
+ },
+ "visual_complexity_z": {
+  "mPFC_z": -0.109,
+  "dlPFC_activation_z": -0.076,
+  "broca_activation_z": -0.075,
+  "stg_activation_z": 0.092,
+  "dmn_activation_z": -0.06,
+  "insula_activation_z": -0.102,
+  "global_activation_z": -0.055,
+  "nlp_windowed": -0.016,
+  "second_normalized": -0.043
+ },
+ "multimodal_label": {
+  "mPFC_z": 0.062,
+  "dlPFC_activation_z": 0.041,
+  "broca_activation_z": 0.061,
+  "stg_activation_z": 0.021,
+  "dmn_activation_z": 0.064,
+  "insula_activation_z": 0.07,
+  "global_activation_z": 0.02,
+  "nlp_windowed": 0.061,
+  "second_normalized": 0.101
+ }
+}

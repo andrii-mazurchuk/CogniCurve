@@ -86,7 +86,7 @@ def zscore(df: pd.DataFrame, expanding: bool) -> pd.DataFrame:
 
 def split(df: pd.DataFrame, split_file: Path):
     s = pd.read_csv(split_file).set_index("lecture_id")
-    cols = ["lecture_id", "second", "band", "duration_s"] + FEATURES + [TARGET]
+    cols = ["lecture_id", "second", "band", "duration_s"] + FEATURES + [TARGET, "gpt2_perplexity_z", "visual_complexity_z"]
     out = {}
     for name in ["train", "test"]:
         copies = df.lecture_id.map(s[f"{name}_copies"]).fillna(0).astype(int)
