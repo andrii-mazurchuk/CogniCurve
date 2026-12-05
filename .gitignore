@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# HuggingFace cache
+.cache/
+**/.cache/
+
+# Logs and temp outputs
+*.log
+dl_output.txt
+dl_stderr.txt
+download_err.log
+notebook_dump.txt
+upload_progress.txt
+
+# Credentials and local config
+.env
+.hf_token
+
+# Claude internals and AI assistant context files
+.claude/
+CLAUDE.md
+
+# PJATK course materials (institutional docs, not project content)
+docs/course/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -------------------------------------------------------
+# Large data files — data lives on HuggingFace / Google Drive
+# -------------------------------------------------------
+data/*.csv
+data/*.parquet
+
+# -------------------------------------------------------
+# Temporary working folder (presentation iteration debris)
+# -------------------------------------------------------
+tmp/
+
+# Root-level presentation preview drafts
+tmp_preview_*.html
+
+# -------------------------------------------------------
+# Old report version archives (keep only final versions)
+# -------------------------------------------------------
+archive/FINAL_REPORT*.docx
+archive/FINAL_REPORT*.pdf
+
+# -------------------------------------------------------
+# Redundant bundles
+# -------------------------------------------------------
+CogniCurve_presentation.zip
+
+# -------------------------------------------------------
+# scripts/ — exclude legacy archive and dev helper utilities
+# -------------------------------------------------------
+scripts/archive/
+scripts/check_dataset.py
+scripts/repair_clips.py
+scripts/check_manifest.py
+scripts/compare_clips.py
+scripts/build_multimodal_label.py
+
+# -------------------------------------------------------
+# generators/ — exclude dev diagnostics and one-off utilities
+# -------------------------------------------------------
+generators/diagnose_arc.py
+generators/extract_pdf_images.py
+
+# Editor/tool backup files
+*.bkp
+~$*
+
+# Local data tiers (source / golden / build) — fetched from HF, never committed
+data/*/

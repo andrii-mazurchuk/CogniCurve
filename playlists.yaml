@@ -1,0 +1,114 @@
+# CogniCurve — YouTube Playlist Sources
+#
+# Edit this file to point download_lectures.py at your own playlists.
+# Each entry requires: name, playlist_url, difficulty (1–9), band (LOW/MEDIUM/HIGH), topic.
+# VIDEOS_PER_PLAYLIST controls how many videos are taken from each playlist.
+
+videos_per_playlist: 20
+
+playlists:
+
+  # ── LOW (difficulty 1–3) ──────────────────────────────────────────────────
+  - name: "TED-Ed Animated Explainers"
+    playlist_url: "https://www.youtube.com/playlist?list=PLkC7fedM61HMNEGo4etPOJ33fVyJQ2rt7"
+    difficulty: 1
+    band: LOW
+    topic: "short animated explainers general knowledge"
+
+  - name: "Kurzgesagt — In a Nutshell"
+    playlist_url: "https://www.youtube.com/playlist?list=PLyMWpHYKlt1VZUatiLCks3rs9U_8feVcn"
+    difficulty: 2
+    band: LOW
+    topic: "science explainers visual storytelling"
+
+  - name: "Crash Course US History"
+    playlist_url: "https://www.youtube.com/playlist?list=PL8dPuuaLjXtMwmepBjTSG593eG7ObzO7s"
+    difficulty: 2
+    band: LOW
+    topic: "US history narrative conversational"
+
+  - name: "Geography Now — Countries A-Z"
+    playlist_url: "https://www.youtube.com/playlist?list=PLR7XO54Pktt8_jNjAVaunw1EqqcEAdcow"
+    difficulty: 1
+    band: LOW
+    topic: "geography facts conversational"
+
+  - name: "Crash Course Biology"
+    playlist_url: "https://www.youtube.com/playlist?list=PLIRCOr8Z3UMXeVmc0xZLUPUuZ_vhIGsKy"
+    difficulty: 3
+    band: LOW
+    topic: "biology intro accessible"
+
+  # ── MEDIUM (difficulty 4–6) ───────────────────────────────────────────────
+  - name: "3Blue1Brown — Essence of Linear Algebra"
+    playlist_url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+    difficulty: 4
+    band: MEDIUM
+    topic: "linear algebra visual intuition"
+
+  - name: "Khan Academy — Macroeconomics"
+    playlist_url: "https://www.youtube.com/playlist?list=PLh4IUlRh4mKLuqAEreLiFBD-xhE4eJnza"
+    difficulty: 4
+    band: MEDIUM
+    topic: "economics macro accessible"
+
+  - name: "Veritasium"
+    playlist_url: "https://www.youtube.com/playlist?list=PLyIMGtnzeykJcnLlYoxhUCBRZI23s_ejI"
+    difficulty: 5
+    band: MEDIUM
+    topic: "science physics conceptual general audience"
+
+  - name: "Stanford CS183B — How to Start a Startup"
+    playlist_url: "https://www.youtube.com/playlist?list=PL11qn6zM2Y3bMZdChxEqHKaCaKUjwItGL"
+    difficulty: 5
+    band: MEDIUM
+    topic: "startups business strategy"
+
+  - name: "MIT 6.00SC — Intro to Computer Science"
+    playlist_url: "https://www.youtube.com/playlist?list=PLB2BE3D6CA77BB8F7"
+    difficulty: 5
+    band: MEDIUM
+    topic: "intro CS Python programming"
+
+  - name: "Crash Course Philosophy"
+    playlist_url: "https://www.youtube.com/playlist?list=PLUHoo4L8qXthO958RfdrAL8XAHvk5xuu9"
+    difficulty: 5
+    band: MEDIUM
+    topic: "philosophy intro ethics logic"
+
+  # ── HIGH (difficulty 7–9) ─────────────────────────────────────────────────
+  - name: "MIT 6.006 — Introduction to Algorithms"
+    playlist_url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY"
+    difficulty: 7
+    band: HIGH
+    topic: "algorithms data structures"
+
+  - name: "Yale PHIL 176 — Death (Shelly Kagan)"
+    playlist_url: "https://www.youtube.com/playlist?list=PLEA18FAF1AD9047B0"
+    difficulty: 7
+    band: HIGH
+    topic: "philosophy death metaphysics dense argument"
+
+  - name: "MIT 8.01 — Physics (Walter Lewin)"
+    playlist_url: "https://www.youtube.com/playlist?list=PLUdYlQf0_sSsb2tNcA3gtgOt8LGH6tJbr"
+    difficulty: 8
+    band: HIGH
+    topic: "classical mechanics derivations equations"
+
+  - name: "Yale ECON 252 — Financial Markets (Shiller)"
+    playlist_url: "https://www.youtube.com/playlist?list=PLVext98k2evjvEUxx6aQLo6-yKSWdvHJP"
+    difficulty: 8
+    band: HIGH
+    topic: "financial markets economics graduate"
+
+  - name: "MIT 6.046J — Design and Analysis of Algorithms"
+    playlist_url: "https://www.youtube.com/playlist?list=PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp"
+    difficulty: 9
+    band: HIGH
+    topic: "advanced algorithms complexity proofs"
+
+  - name: "MIT 18.06 — Linear Algebra (Gilbert Strang)"
+    playlist_url: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8"
+    difficulty: 9
+    band: HIGH
+    topic: "linear algebra proofs graduate mathematics"
