@@ -1,0 +1,13 @@
+{
+  "id": "andriimazurchuk/cognicurve-tribe-inference",
+  "title": "cognicurve-tribe-inference",
+  "code_file": "tribe_inference.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["andriimazurchuk/cognicurve-data"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
