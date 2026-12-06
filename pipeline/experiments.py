@@ -80,13 +80,54 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+N_PC = 20
 FEATURES = {
     "time": ["second_normalized"],
     "brain": ROI_Z,
     "orig": ["second_normalized", "nlp_windowed"] + ROI_Z,
     "brain_roll": ["second_normalized", "nlp_windowed"] + ROI_Z
                   + [f"{c}_r{w}" for c in ROI_Z for w in (60, 300)],
+    # filled by add_parcels() once brain_features.parquet is loaded
+    "parcels": [], "parcels_pca": [f"pc{i}" for i in range(N_PC)],
+    "parcels_orig": ["second_normalized", "nlp_windowed"] + ROI_Z + [f"pc{i}" for i in range(N_PC)],
 }
+GRID_FEATURES = ["time", "brain", "orig", "parcels", "parcels_pca", "parcels_orig"]
+_PARCELS = None
+
+
+def parcels_file():
+    if ON_KAGGLE:
+        return next(Path("/kaggle/input").rglob("brain_features.parquet"), None)
+    p = ROOT / "data" / "build" / "brain_features.parquet"
+    return p if p.exists() else None
+
+
+def add_parcels(df: pd.DataFrame, expanding: bool) -> pd.DataFrame:
+    """Join the 148 Destrieux parcel means and z-score them within each lecture."""
+    global _PARCELS
+    if _PARCELS is None:
+        _PARCELS = pd.read_parquet(parcels_file())
+        _PARCELS = _PARCELS[["lecture_id", "second"] + [c for c in _PARCELS if c.startswith("p_")]]
+    cols = [c for c in _PARCELS if c.startswith("p_")]
+    df = df.merge(_PARCELS, on=["lecture_id", "second"], how="left")
+    g = df.groupby("lecture_id", sort=False)[cols]
+    if expanding:
+        mu = g.expanding().mean().reset_index(level=0, drop=True).sort_index()
+        sd = g.expanding().std().reset_index(level=0, drop=True).sort_index()
+    else:
+        mu, sd = g.transform("mean"), g.transform("std")
+    z = ((df[cols] - mu) / sd.where(sd > 1e-6, 1.0)).fillna(0).astype("float32")
+    z.columns = ["z" + c for c in cols]
+    FEATURES["parcels"] = list(z.columns)
+    return pd.concat([df.drop(columns=cols), z], axis=1)
+
+
+def add_pca(tr: pd.DataFrame, te: pd.DataFrame):
+    from sklearn.decomposition import PCA
+    pca = PCA(N_PC, random_state=0).fit(tr[FEATURES["parcels"]])
+    for d in (tr, te):
+        d[[f"pc{i}" for i in range(N_PC)]] = pca.transform(d[FEATURES["parcels"]]).astype("float32")
+    return tr, te
 
 
 def arc_scores(df: pd.DataFrame, pred: np.ndarray) -> pd.DataFrame:
@@ -167,14 +208,17 @@ def run_label(label, args):
         te = prepare(pd.read_csv(data_dir() / "build" / folder / "test.csv"))
         if args.quick:
             keep = tr.lecture_id.drop_duplicates().sample(40, random_state=0)
-            tr = tr[tr.lecture_id.isin(keep)]
+            tr = tr[tr.lecture_id.isin(keep)].reset_index(drop=True)
+        if parcels_file() is not None:
+            tr, te = add_pca(add_parcels(tr, z == "expanding"), add_parcels(te, z == "expanding"))
         data[z] = (tr, te)
 
     report = {"chance": {z: chance(te) for z, (_, te) in data.items()}, "runs": []}
     print("chance:", json.dumps(report["chance"]))
-    grid = list(itertools.product(["expanding", "whole"], ["all", "long"], FEATURES, ["raw"]))
+    feats = GRID_FEATURES if parcels_file() is not None else [f for f in GRID_FEATURES if "parcels" not in f]
+    grid = list(itertools.product(["expanding", "whole"], ["all", "long"], feats, ["raw"]))
     if args.quick:
-        grid = [("whole", "all", "time", "raw"), ("whole", "all", "brain_roll", "smooth60")]
+        grid = [("whole", "all", "time", "raw"), ("expanding", "all", "parcels_pca", "raw"), ("whole", "all", "parcels", "raw")]
     best, best_key = None, -np.inf
     for z, train_on, fset, tgt in grid:
         t0 = time.time()
