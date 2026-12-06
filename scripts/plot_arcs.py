@@ -56,5 +56,44 @@ def main():
         print("wrote", out)
 
 
+def plot_dataiku_test():
+    """Dataiku SESSION5's own predictions on its long test lectures (incl. the leaked one)."""
+    import numpy as np
+    import pandas as pd
+    test = ROOT / "data" / "build" / "faithful" / "test.csv"
+    pred = ROOT / "data" / "golden" / "cognitive_load_predicted.csv"
+    if not (test.exists() and pred.exists()):
+        return
+    t = pd.read_csv(test, usecols=["lecture_id", "second", "multimodal_label"]).dropna().reset_index(drop=True)
+    p = pd.read_csv(pred, usecols=["multimodal_label", "prediction"]).dropna().reset_index(drop=True)
+    assert np.allclose(t.multimodal_label, p.multimodal_label)  # same rows, same order
+    t["prediction"] = p.prediction
+    sm = lambda s: s.rolling(300, center=True, min_periods=1).mean()
+    lec = [(lid, g.sort_values("second")) for lid, g in t.groupby("lecture_id") if len(g) >= 1800]
+    lec.sort(key=lambda x: x[0] != "13_007_B_ES5Y6qchA")
+    cols = 4
+    rows = math.ceil(len(lec) / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 4, rows * 2.6), squeeze=False)
+    for ax, (lid, g) in zip(axes.flat, lec):
+        g = g.drop_duplicates("second")  # the leaked lecture is duplicated many times over
+        a, q = sm(g.multimodal_label), sm(g.prediction)
+        m = g.second / 60
+        ax.plot(m, a, color="#1b2228", lw=1.6, label="actual")
+        ax.plot(m, q, color="#c2573a", lw=1.6, ls="--", label="Dataiku GBT")
+        leaked = lid == "13_007_B_ES5Y6qchA"
+        ax.set_title(f"{lid[:6]}{'  LEAKED (also in train)' if leaked else ''} · r {a.corr(q):+.2f}",
+                     fontsize=9, color="#b4433a" if leaked else "black")
+        ax.tick_params(labelsize=7)
+    for ax in axes.flat[len(lec):]:
+        ax.axis("off")
+    axes.flat[0].legend(fontsize=7)
+    fig.suptitle("Dataiku SESSION5 GBT (the reported model) on its long test lectures · 5-min smoothed", fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(OUT / "dataiku_test_arcs.png", dpi=110)
+    plt.close(fig)
+    print("wrote", OUT / "dataiku_test_arcs.png")
+
+
 if __name__ == "__main__":
     main()
+    plot_dataiku_test()
