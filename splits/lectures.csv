@@ -1,0 +1,242 @@
+lecture_id,channel,band,difficulty,minutes,seconds,is_long,clean_split,val_fold,cv_rep0,cv_rep1,cv_rep2,faithful_train_copies,faithful_test_copies,title
+01_001_RBsY88Lir-A,TED-Ed Animated Explainers,LOW,1,5.7,340.0,False,train,0,1,3,0,0,1,Is there any truth to the King Arthur legends? - Alan Lupack
+01_002_8yOoOL9PC-o,TED-Ed Animated Explainers,LOW,1,5.6,334.0,False,train,2,2,3,4,1,0,Do politics make us irrational? - Jay Van Bavel
+01_003_N35IugBYH04,TED-Ed Animated Explainers,LOW,1,5.7,340.0,False,train,4,2,1,0,0,1,What is McCarthyism? And how did it happen? - Ellen Schrecker
+01_004_bwWW3sbk4EU,TED-Ed Animated Explainers,LOW,1,4.9,289.0,False,train,1,2,1,3,1,0,The history of the Cuban Missile Crisis - Matthew A. Jordan
+01_005_4dn7TEjnbPY,TED-Ed Animated Explainers,LOW,1,5.2,307.0,False,train,0,1,2,2,0,1,"Why should you read Tolstoy's ""War and Peace""? - Brendan Pelsue"
+01_006_3wLqsRLvV-c,TED-Ed Animated Explainers,LOW,1,4.7,280.0,False,train,0,3,3,1,1,0,The Turing test: Can a computer pass for a human? - Alex Gendler
+01_007_mCh6j2E8xLY,TED-Ed Animated Explainers,LOW,1,3.3,195.0,False,train,1,3,0,3,1,0,Let's make history…by recording it - StoryCorps & TED Prize
+01_008_YEaSxhcns7Y,TED-Ed Animated Explainers,LOW,1,4.9,291.0,False,test,-1,1,3,0,1,0,Where did English come from? - Claire Bowern
+01_009_cSKGa_7XJkg,TED-Ed Animated Explainers,LOW,1,3.7,219.0,False,test,-1,4,1,3,0,1,How false news can spread - Noah Tavlin
+01_010_yOgAbKJGrTA,TED-Ed Animated Explainers,LOW,1,4.3,257.0,False,train,4,3,2,1,1,0,How memories form and how we lose them - Catharine Young
+01_011_8yOoOL9PC-o,TED-Ed Animated Explainers,LOW,1,,,False,excluded,-1,-1,-1,-1,1,0,Do politics make us irrational? - Jay Van Bavel
+01_012_uMNwUh0X5eI,TED-Ed Animated Explainers,LOW,1,6.4,379.0,False,train,4,2,0,4,1,0,The rise of modern populism - Takis S. Pappas
+01_013_m8bDCaPhOek,TED-Ed Animated Explainers,LOW,1,5.5,329.0,False,train,4,3,0,0,1,0,How did Polynesian wayfinders navigate the Pacific Ocean? - Alan Tamayose and Sh
+01_014_tCeklW2e6_E,TED-Ed Animated Explainers,LOW,1,5.0,300.0,False,train,3,2,0,4,0,1,Can you solve the buried treasure riddle? - Daniel Griller
+01_015_jv4bWkoG4k8,TED-Ed Animated Explainers,LOW,1,5.3,318.0,False,test,-1,1,2,0,0,1,The controversial origins of the Encyclopedia - Addison Anderson
+01_016_W8O131s31Rg,TED-Ed Animated Explainers,LOW,1,5.8,343.0,False,train,2,3,3,0,1,0,Ethical dilemma: The burger murders - George Siedel and Christine Ladwig
+01_017_W5w75eGTnag,TED-Ed Animated Explainers,LOW,1,6.5,387.0,False,train,0,3,3,1,1,0,The problem with the U.S. bail system - Camilo Ramirez
+01_018__YqYtdPUis4,TED-Ed Animated Explainers,LOW,1,4.3,255.0,False,train,3,0,0,3,1,0,The evolution of the book - Julie Dreyfuss
+02_001_2wXjSyoWmeg,Kurzgesagt — In a Nutshell,LOW,2,7.5,448.0,False,train,0,2,2,4,1,0,Un argumento egoísta para hacer del mundo un lugar mejor: altruismo egoísta
+02_002_lJ_sMuJvpUA,Kurzgesagt — In a Nutshell,LOW,2,6.8,404.0,False,test,-1,4,4,3,1,0,Muerte desde el espacio: los brotes de rayos gamma
+02_003_6FWmdzmcYMg,Kurzgesagt — In a Nutshell,LOW,2,10.7,640.0,False,train,4,3,0,0,1,0,"Por qué estamos vivos: vida, energía y ATP"
+02_004_MBRqu0YOH14,Kurzgesagt — In a Nutshell,LOW,2,7.4,443.0,False,train,3,4,1,4,1,0,Optimistic Nihilism
+02_005_-O5kNPlUV7w,Kurzgesagt — In a Nutshell,LOW,2,7.6,454.0,False,train,3,4,0,0,1,0,Why Beautiful Things Make us Happy – Beauty Explained
+03_001_u4b_KmmUR8Q,Crash Course US History,LOW,2,1.0,60.0,False,train,0,1,0,2,1,0,Crash Course US History Preview
+03_002_6E9WU9TGrec,Crash Course US History,LOW,2,11.3,677.0,False,train,2,1,3,1,1,0,"The Black Legend, Native Americans, and Spaniards: Crash Course US History #1"
+03_003_o69TvQqyGdg,Crash Course US History,LOW,2,12.4,743.0,False,train,3,3,4,1,1,0,When is Thanksgiving? Colonizing America: Crash Course US History #2
+03_004_TTYOQ05oDOI,Crash Course US History,LOW,2,11.4,684.0,False,train,0,3,4,3,0,1,The Natives and the English - Crash Course US History #3
+03_005_p47tZLJbdag,Crash Course US History,LOW,2,11.6,695.0,False,test,-1,2,2,2,1,0,"The Quakers, the Dutch, and the Ladies: Crash Course US History #4"
+03_006_5vKGU3aEGss,Crash Course US History,LOW,2,10.6,637.0,False,train,3,0,1,3,1,0,The Seven Years War and the Great Awakening: Crash Course US History #5
+03_007_Eytc9ZaNWyc,Crash Course US History,LOW,2,12.3,736.0,False,train,0,3,4,2,1,0,Taxes & Smuggling - Prelude to Revolution: Crash Course US History #6
+03_008_3EiSymRrKI4,Crash Course US History,LOW,2,12.7,758.0,False,train,1,1,2,0,1,0,Who Won the American Revolution?: Crash Course US History #7
+03_009_bO7FQsCcbD8,Crash Course US History,LOW,2,13.0,781.0,False,test,-1,4,0,3,1,0,"The Constitution, the Articles, and Federalism: Crash Course US History #8"
+03_010_r161cLYzuDI,Crash Course US History,LOW,2,13.9,834.0,False,test,-1,4,2,0,1,0,Where US Politics Came From: Crash Course US History #9
+03_011__3Ox6vGteek,Crash Course US History,LOW,2,13.3,796.0,False,train,1,0,1,3,1,0,Thomas Jefferson & His Democracy: Crash Course US History #10
+03_012_qMXqg2PKJZU,Crash Course US History,LOW,2,12.7,760.0,False,train,2,2,3,2,0,1,The War of 1812 - Crash Course US History #11
+03_013_RNftCCwAol0,Crash Course US History,LOW,2,14.2,848.0,False,train,0,0,3,2,1,0,The Market Revolution: Crash Course US History #12
+03_014_Ajn9g5Gsv98,Crash Course US History,LOW,2,14.4,862.0,False,test,-1,0,1,2,0,1,Slavery - Crash Course US History #13
+03_015_beN4qE-e5O8,Crash Course US History,LOW,2,15.1,902.0,False,test,-1,2,0,4,1,0,Age of Jackson: Crash Course US History #14
+03_016_t62fUZJvjOs,Crash Course US History,LOW,2,14.8,884.0,False,train,2,4,2,1,1,0,19th Century Reforms: Crash Course US History #15
+03_017_fM1czS_VYDI,Crash Course US History,LOW,2,13.2,788.0,False,train,2,3,1,0,1,0,Women in the 19th Century: Crash Course US History #16
+03_018_tkdF8pOFUfI,Crash Course US History,LOW,2,12.8,764.0,False,train,0,4,3,1,1,0,War & Expansion: Crash Course US History #17
+03_019_roNmeOOJCDY,Crash Course US History,LOW,2,14.3,853.0,False,train,3,3,2,4,0,1,The Election of 1860 & the Road to Disunion: Crash Course US History #18
+03_020_25HHVDOaGeE,Crash Course US History,LOW,2,7.4,442.0,False,train,4,2,0,1,1,0,Battles of the Civil War: Crash Course US History #19
+04_001_ipVw772hCrM,Geography Now — Countries A-Z,LOW,1,6.7,399.0,False,test,-1,1,1,3,0,1,Geography Now! Afghanistan
+04_002_9WZ06pTuqV0,Geography Now — Countries A-Z,LOW,1,7.5,445.0,False,train,1,3,0,3,1,0,Geography Now! Albania
+04_003_YLY7oB_fttM,Geography Now — Countries A-Z,LOW,1,7.6,456.0,False,train,4,3,0,0,1,0,Geography Now! Algeria
+04_004_POOvmkhlUD4,Geography Now — Countries A-Z,LOW,1,6.7,399.0,False,train,3,2,3,2,0,1,Geography Now! Andorra
+04_005_4QSmRYQBfN4,Geography Now — Countries A-Z,LOW,1,8.1,484.0,False,train,3,0,4,0,1,0,Geography Now! Angola
+04_006_5OpiUD3qtY8,Geography Now — Countries A-Z,LOW,1,7.3,434.0,False,train,0,1,1,4,1,0,Geography Now! Antigua and Barbuda
+04_007_1U0N4SGL46A,Geography Now — Countries A-Z,LOW,1,10.3,615.0,False,test,-1,0,4,4,1,0,Geography Now! Argentina
+04_008_sL4JK_bDo0A,Geography Now — Countries A-Z,LOW,1,9.4,559.0,False,train,1,3,2,4,0,1,Geography Now! Armenia
+04_009_ynHIlx5RgtI,Geography Now — Countries A-Z,LOW,1,10.2,612.0,False,train,4,1,3,1,0,1,Geography Now! Australia
+04_010_hKsGmyhsKFA,Geography Now — Countries A-Z,LOW,1,10.1,602.0,False,train,0,0,2,4,1,0,Geography Now! Austria
+04_011_DqVPVRmRIU8,Geography Now — Countries A-Z,LOW,1,9.6,576.0,False,train,0,0,1,2,1,0,Geography Now! Azerbaijan
+04_012_J9aV4Zn8JJE,Geography Now — Countries A-Z,LOW,1,10.7,637.0,False,train,0,4,0,0,1,0,Geography Now! The Bahamas
+04_013_P2gHUcwZbYk,Geography Now — Countries A-Z,LOW,1,10.8,645.0,False,train,1,1,4,3,1,0,Geography Now! Bahrain
+04_014_ljebhxk_9ys,Geography Now — Countries A-Z,LOW,1,10.6,633.0,False,train,2,0,4,2,1,0,Geography Now! Bangladesh
+04_015_uvA3DUJCxpY,Geography Now — Countries A-Z,LOW,1,8.6,511.0,False,train,2,2,1,2,1,0,Geography Now! Barbados
+04_016_nASqSOtXkhk,Geography Now — Countries A-Z,LOW,1,11.2,672.0,False,test,-1,1,4,2,1,0,Geography Now! Belarus
+04_017_0TuMvWCbM-g,Geography Now — Countries A-Z,LOW,1,11.0,656.0,False,train,2,1,1,1,1,0,Geography Now! Belgium
+04_018_3MrYk3kCUGk,Geography Now — Countries A-Z,LOW,1,11.2,673.0,False,train,1,4,2,1,1,0,Geography Now! Belize
+04_019_y4CIn0jweuc,Geography Now — Countries A-Z,LOW,1,11.2,668.0,False,train,4,0,2,1,1,0,Geography Now! Benin
+04_020_v3_EezKE0WI,Geography Now — Countries A-Z,LOW,1,11.3,677.0,False,train,3,3,1,0,0,1,Geography Now! Bhutan
+05_001_QnQe0xW_JY4,Crash Course Biology,LOW,3,11.9,714.0,False,train,4,1,4,2,0,1,Carbon... SO SIMPLE: Crash Course Biology #1
+05_002_HVT3Y3_gHGg,Crash Course Biology,LOW,3,11.3,674.0,False,test,-1,0,2,3,1,0,Water - Liquid Awesome: Crash Course Biology #2
+05_003_H8WJ2KENlK0,Crash Course Biology,LOW,3,14.1,846.0,False,train,3,2,4,2,0,1,Biological Molecules - You Are What You Eat: Crash Course Biology #3
+05_004_cj8dDTHGJBY,Crash Course Biology,LOW,3,11.6,692.0,False,train,1,4,1,2,1,0,Eukaryopolis - The City of Animal Cells: Crash Course Biology #4
+05_005_dPKvHrD1eS4,Crash Course Biology,LOW,3,11.8,702.0,False,train,0,1,2,1,1,0,In Da Club - Membranes & Transport: Crash Course Biology #5
+05_006_9UvlqAVCoqY,Crash Course Biology,LOW,3,10.5,625.0,False,test,-1,4,0,4,1,0,Plant Cells: Crash Course Biology #6
+05_007_00jbG_cfGuQ,Crash Course Biology,LOW,3,13.4,803.0,False,train,0,4,4,1,1,0,ATP & Respiration: Crash Course Biology #7
+05_008_sQK3Yr4Sc_k,Crash Course Biology,LOW,3,13.2,792.0,False,train,0,4,4,3,1,0,Photosynthesis: Crash Course Biology #8
+05_009_CBezq1fFUEA,Crash Course Biology,LOW,3,10.3,615.0,False,train,1,0,3,3,1,0,Heredity: Crash Course Biology #9
+05_010_8kK2zwjRV0M,Crash Course Biology,LOW,3,12.6,752.0,False,train,4,1,0,2,1,0,DNA Structure and Replication: Crash Course Biology #10
+05_011_itsb2SqR-R0,Crash Course Biology,LOW,3,14.1,845.0,False,train,2,1,0,0,1,0,"DNA, Hot Pockets, & The Longest Word Ever: Crash Course Biology #11"
+05_012_L0k-enzoeOM,Crash Course Biology,LOW,3,10.8,645.0,False,test,-1,0,4,4,1,0,Mitosis: Splitting Up is Complicated - Crash Course Biology #12
+05_013_qCLmR9-YY7o,Crash Course Biology,LOW,3,11.7,700.0,False,train,2,0,2,4,1,0,Meiosis: Where the Sex Starts - Crash Course Biology #13
+05_014_aTftyFboC_M,Crash Course Biology,LOW,3,12.7,761.0,False,train,3,4,4,1,1,0,Natural Selection - Crash Course Biology #14
+05_015_2oKlKmrbLoU,Crash Course Biology,LOW,3,10.4,622.0,False,train,3,4,3,0,1,0,Speciation: Of Ligers & Men - Crash Course Biology #15
+05_016_k_9MTZgAhv0,Crash Course Biology,LOW,3,11.5,689.0,False,train,4,2,3,4,1,0,Animal Development: We're Just Tubes - Crash Course Biology #16
+05_017_9sjwlxQ_6LI,Crash Course Biology,LOW,3,11.0,654.0,False,test,-1,2,3,1,1,0,Evolutionary Development: Chicken Teeth - Crash Course Biology #17
+05_018_WhFKPaRnTdQ,Crash Course Biology,LOW,3,11.1,661.0,False,train,3,2,2,1,1,0,Population Genetics: When Darwin Met Mendel - Crash Course Biology #18
+05_019_F38BmgPcZ_I,Crash Course Biology,LOW,3,12.2,733.0,False,train,2,4,4,3,1,0,Taxonomy: Life's Filing System - Crash Course Biology #19
+05_020_P3GagfbA2vo,Crash Course Biology,LOW,3,11.7,701.0,False,train,3,0,1,4,1,0,Evolution: It's a Thing - Crash Course Biology #20
+06_001_fNk_zzaMoSs,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,9.8,589.0,False,train,1,4,4,4,0,1,"Vectors | Chapter 1, Essence of linear algebra"
+06_002_k7RM-ot2NWY,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,10.0,596.0,False,train,0,1,3,2,0,1,"Linear combinations, span, and basis vectors | Chapter 2, Essence of linear alge"
+06_003_kYB8IZa5AuE,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,11.0,656.0,False,train,0,1,3,0,0,0,"Linear transformations and matrices | Chapter 3, Essence of linear algebra"
+06_004_XkY2DOUCWMU,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,10.0,601.0,False,train,3,1,3,4,1,0,"Matrix multiplication as composition | Chapter 4, Essence of linear algebra"
+06_005_rHLEWRxRGiM,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,4.8,283.0,False,test,-1,2,1,4,1,0,"Three-dimensional linear transformations | Chapter 5, Essence of linear algebra"
+06_006_Ip3X9LOh2dk,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,10.0,600.0,False,train,1,1,2,4,1,0,"The determinant | Chapter 6, Essence of linear algebra"
+06_007_uQhTuRlWMxw,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,12.1,726.0,False,train,-1,3,2,2,1,0,"Inverse matrices, column space and null space | Chapter 7, Essence of linear alg"
+06_008_v8VSDg_WQlA,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,4.4,264.0,False,train,3,1,4,0,0,0,"Nonsquare matrices as transformations between dimensions | Chapter 8, Essence of"
+06_009_LyGKycYT2v0,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,14.2,849.0,False,test,-1,2,1,1,0,0,"Dot products and duality | Chapter 9, Essence of linear algebra"
+06_010_eu6i7WJeinw,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,8.9,530.0,False,train,4,1,3,1,0,0,"Cross products | Chapter 10, Essence of linear algebra"
+06_011_BaM7OCEm3G0,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,13.2,787.0,False,train,1,0,0,1,0,0,"Cross products in the light of linear transformations | Chapter 11, Essence of l"
+06_012_jBsC34PxzoM,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,12.2,729.0,False,train,1,1,0,3,1,0,"Cramer's rule, explained geometrically | Chapter 12, Essence of linear algebra"
+06_013_P2LTAUO1TdA,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,12.8,768.0,False,train,4,2,2,0,0,0,"Change of basis | Chapter 13, Essence of linear algebra"
+06_014_PFDu9oVAE-g,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,17.2,1033.0,False,train,1,3,3,1,1,0,"Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra"
+06_015_e50Bj7jn9IQ,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,13.2,790.0,False,train,3,2,2,4,1,0,"A quick trick for computing eigenvalues | Chapter 15, Essence of linear algebra"
+06_016_TgKwz5Ikpc8,3Blue1Brown — Essence of Linear Algebra,MEDIUM,4,16.8,1003.0,False,test,-1,3,2,1,1,0,"Abstract vector spaces | Chapter 16, Essence of linear algebra"
+07_001_8JYP_wU1JTU,Khan Academy — Macroeconomics,MEDIUM,4,10.0,596.0,False,train,2,2,0,1,0,1,"Introduction to economics | Supply, demand, and market equilibrium | Economics |"
+07_002_Hfz1bwK5C4o,Khan Academy — Macroeconomics,MEDIUM,4,9.0,535.0,False,test,-1,3,1,0,0,0,Circular flow of income and expenditures | Macroeconomics | Khan Academy
+07_003_C1pHvEAKmLA,Khan Academy — Macroeconomics,MEDIUM,4,2.8,167.0,False,train,-1,2,1,4,0,1,More on final and intermediate GDP contributions | Macroeconomics | Khan Academy
+07_004_N9VIsauE0RA,Khan Academy — Macroeconomics,MEDIUM,4,7.5,449.0,False,train,4,3,2,3,1,0,Investment and consumption | GDP: Measuring national income | Macroeconomics | K
+07_005_Z9b8nnvpim0,Khan Academy — Macroeconomics,MEDIUM,4,4.8,286.0,False,train,-1,2,2,3,1,0,Income and expenditure views of GDP | GDP: Measuring national income | Macroecon
+07_006_Rgr1vRjxzFg,Khan Academy — Macroeconomics,MEDIUM,4,5.0,295.0,False,train,1,0,4,3,1,0,Components of GDP | GDP: Measuring national income | Macroeconomics | Khan Acade
+07_007_BMNj7-Okclk,Khan Academy — Macroeconomics,MEDIUM,4,6.0,354.0,False,train,2,3,1,4,1,0,Examples of accounting for GDP | GDP: Measuring national income | Macroeconomics
+07_008_lBDT2w5Wl84,Khan Academy — Macroeconomics,MEDIUM,4,8.1,481.0,False,train,1,3,1,3,0,1,Real GDP and nominal GDP | GDP: Measuring national income | Macroeconomics | Kha
+07_009_L-0LuSw2bTM,Khan Academy — Macroeconomics,MEDIUM,4,6.4,385.0,False,train,-1,2,0,4,1,0,GDP deflator | GDP: Measuring national income | Macroeconomics | Khan Academy
+07_010_v5YT8GlSxoU,Khan Academy — Macroeconomics,MEDIUM,4,5.6,336.0,False,train,1,3,3,4,1,0,Example Calculating Real GDP with a Deflator
+07_011_AaR1mPrdbTc,Khan Academy — Macroeconomics,MEDIUM,4,7.5,449.0,False,train,1,1,3,0,1,0,Introduction to inflation | Inflation - measuring the cost of living | Macroecon
+07_012_-JTw7gNwT6Y,Khan Academy — Macroeconomics,MEDIUM,4,7.4,445.0,False,train,2,3,2,1,1,0,Actual CPI-U Basket of Goods
+07_013_DK1lCc9b7bg,Khan Academy — Macroeconomics,MEDIUM,4,3.5,207.0,False,train,-1,2,1,1,1,0,Inflation data | Inflation | Finance & Capital Markets | Khan Academy
+07_014_cNm196bVE5A,Khan Academy — Macroeconomics,MEDIUM,4,3.2,187.0,False,train,2,3,1,4,0,0,Real and nominal return | Inflation | Finance & Capital Markets | Khan Academy
+07_015_GiB9Mkgkrek,Khan Academy — Macroeconomics,MEDIUM,4,2.8,167.0,False,train,-1,0,1,3,1,0,Calculating real return in last year dollars | Inflation | Finance & Capital Mar
+07_016_6ycEasF48zI,Khan Academy — Macroeconomics,MEDIUM,4,3.7,222.0,False,train,2,0,0,3,0,0,Relation between nominal and real returns and inflation | Finance & Capital Mark
+07_017_FPh6EDv0Eew,Khan Academy — Macroeconomics,MEDIUM,4,3.2,188.0,False,train,0,2,2,3,1,0,Deflation | Inflation | Finance & Capital Markets | Khan Academy
+07_018_stfSnPaaK04,Khan Academy — Macroeconomics,MEDIUM,4,3.5,208.0,False,test,-1,4,3,0,1,0,Velocity of money rather than quantity driving prices | Finance & Capital Market
+07_019_t2AeULH_Ijw,Khan Academy — Macroeconomics,MEDIUM,4,4.1,241.0,False,test,-1,2,0,4,1,0,Deflation despite increases in money supply | Inflation | Finance & Capital Mark
+07_020_Z_DcXewHHA8,Khan Academy — Macroeconomics,MEDIUM,4,2.9,172.0,False,train,-1,2,4,0,1,0,Moderate inflation in a good economy | Inflation | Finance & Capital Markets | K
+08_001_cY_o4A1wzsg,Veritasium,MEDIUM,5,3.3,198.0,False,train,1,0,3,1,0,0,Why Do You Make People Look Stupid?
+08_002_eVtCO84MDj8,Veritasium,MEDIUM,5,8.1,481.0,False,test,-1,4,0,2,0,0,Khan Academy and the Effectiveness of Science Videos
+08_003_GEmuEWjHr5c,Veritasium,MEDIUM,5,7.4,440.0,False,train,2,3,1,4,0,0,The Most Persistent Myth
+08_004_GeyDf4ooPdo,Veritasium,MEDIUM,5,5.7,339.0,False,train,3,0,1,0,0,0,Anti-Gravity Wheel?
+08_005_2OSrvzNW9FE,Veritasium,MEDIUM,5,3.0,178.0,False,test,-1,4,0,0,1,0,Backspin Basketball Flies Off Dam
+08_006_QD3hbVG1yxM,Veritasium,MEDIUM,5,2.0,118.0,False,train,3,3,1,2,1,0,Beaker Ball Balance Problem
+08_007_OWXoRSIxyIU,Veritasium,MEDIUM,5,6.8,407.0,False,train,1,0,3,1,0,0,13 Misconceptions About Global Warming
+08_008_2awbKQ2DLRE,Veritasium,MEDIUM,5,6.6,391.0,False,test,-1,4,2,2,1,0,Musical Fire Table!
+08_009_vWVZ6APXM4w,Veritasium,MEDIUM,5,1.9,109.0,False,train,3,1,4,4,1,0,The Bullet Block Experiment
+08_010_vqDbMEdLiCs,Veritasium,MEDIUM,5,4.0,236.0,False,train,4,0,2,0,0,0,Misconceptions About Temperature
+08_011_aRhkQTQxm4w,Veritasium,MEDIUM,5,3.0,177.0,False,train,4,1,0,3,1,0,Misconceptions About Falling Objects
+08_012_BickMFHAZR0,Veritasium,MEDIUM,5,7.4,440.0,False,test,-1,1,1,3,0,0,How Trees Bend the Laws of Physics
+08_013_8bTdMmNZm2M,Veritasium,MEDIUM,5,4.6,275.0,False,train,2,0,2,2,0,0,Best Film on Newton's Third Law. Ever.
+08_014_YJbKieEC49M,Veritasium,MEDIUM,5,3.6,211.0,False,train,0,3,0,4,0,0,Can You Perceive Acceleration?
+09_001_CBYhVcO4WgI,Stanford CS183B — How to Start a Startup,MEDIUM,5,43.9,2630.0,True,train,0,4,4,4,1,0,"Lecture 1 - How to Start a Startup (Sam Altman, Dustin Moskovitz)"
+09_002_CVfnkM44Urs,Stanford CS183B — How to Start a Startup,MEDIUM,5,46.3,2776.0,True,test,-1,1,0,2,1,0,Lecture 2 - Team and Execution (Sam Altman)
+09_003_ii1jcLg-eIQ,Stanford CS183B — How to Start a Startup,MEDIUM,5,48.1,2885.0,True,train,-1,0,4,2,0,1,Lecture 3 - Before the Startup (Paul Graham)
+09_004_yP176MBG9Tk,Stanford CS183B — How to Start a Startup,MEDIUM,5,52.4,3139.0,True,test,-1,4,4,0,1,0,"Lecture 4 - Building Product, Talking to Users, and Growing (Adora Cheung)"
+09_005_5_0dVHMpJlo,Stanford CS183B — How to Start a Startup,MEDIUM,5,50.3,3014.0,True,train,1,4,2,2,0,1,Lecture 5 - Competition is for Losers (Peter Thiel)
+09_006_n_yHZ_vKjno,Stanford CS183B — How to Start a Startup,MEDIUM,5,47.4,2845.0,True,train,4,2,4,0,0,1,Lecture 6 - Growth (Alex Schultz)
+09_007_sz_LgBAGYyo,Stanford CS183B — How to Start a Startup,MEDIUM,5,48.0,2879.0,True,train,3,0,2,3,0,1,Lecture 7 - How to Build Products Users Love (Kevin Hale)
+09_008_oQOC-qy-GDY,Stanford CS183B — How to Start a Startup,MEDIUM,5,52.2,3131.0,True,train,0,2,1,4,1,0,"Lecture 8 - How to Get Started, Doing Things that Don't Scale, Press"
+09_009_uFX95HahaUs,Stanford CS183B — How to Start a Startup,MEDIUM,5,50.2,3008.0,True,train,2,2,3,3,1,0,"Lecture 9 - How to Raise Money (Marc Andreessen, Ron Conway, Parker Conrad)"
+09_010_RfWgVWGEuGE,Stanford CS183B — How to Start a Startup,MEDIUM,5,50.4,3023.0,True,train,1,4,4,2,1,0,"Lecture 10 - Culture (Brian Chesky, Alfred Lin)"
+09_011_H8Dl8rZ6qwE,Stanford CS183B — How to Start a Startup,MEDIUM,5,50.6,3034.0,True,test,-1,4,0,1,0,0,"Lecture 11 - Hiring and Culture, Part 2 (Patrick and John Collison, Ben Silberma"
+09_012_tFVDjrvQJdw,Stanford CS183B — How to Start a Startup,MEDIUM,5,46.3,2777.0,True,train,1,0,3,0,1,0,Lecture 12 - Building for the Enterprise (Aaron Levie)
+09_013_dQ7ZvO5DpIw,Stanford CS183B — How to Start a Startup,MEDIUM,5,49.8,2984.0,True,train,1,3,2,3,1,0,Lecture 13 - How to be a Great Founder (Reid Hoffman)
+09_014_6fQHLK1aIBs,Stanford CS183B — How to Start a Startup,MEDIUM,5,46.6,2796.0,True,train,4,3,0,4,0,0,Lecture 14 - How to Operate (Keith Rabois)
+09_015_uVhTvQXfibU,Stanford CS183B — How to Start a Startup,MEDIUM,5,49.7,2980.0,True,train,2,3,0,0,1,0,Lecture 15 - How to Manage (Ben Horowitz)
+09_016_qAws7eXItMk,Stanford CS183B — How to Start a Startup,MEDIUM,5,46.4,2785.0,True,train,2,2,3,1,1,0,Lecture 16 - How to Run a User Interview (Emmett Shear)
+09_017_F4K_qVlYQkg,Stanford CS183B — How to Start a Startup,MEDIUM,5,47.3,2833.0,True,train,0,0,1,2,0,0,Lecture 17 - How to Design Hardware Products (Hosain Rahman)
+09_018_EHzvmyMJEK4,Stanford CS183B — How to Start a Startup,MEDIUM,5,48.3,2896.0,True,train,1,4,3,3,0,0,"Lecture 18 - Legal and Accounting Basics for Startups (Kirsty Nathoo, Carolynn L"
+09_019_SHAh6WKBgiE,Stanford CS183B — How to Start a Startup,MEDIUM,5,48.8,2928.0,True,test,-1,2,4,2,0,1,Lecture 19 - Sales and Marketing; How to Talk to Investors (Tyler Bosmeny; YC Pa
+09_020_59ZQ-rf6iIc,Stanford CS183B — How to Start a Startup,MEDIUM,5,48.5,2907.0,True,test,-1,1,3,0,0,1,Lecture 20 - Later-stage Advice (Sam Altman)
+10_001_bX3jvD7XFPs,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,41.5,2485.0,True,test,-1,3,3,2,1,0,"Lec 1 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_002_SLvTCHhu5SE,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,49.8,2986.0,True,train,4,1,3,4,1,0,"Lec 2 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_003_88fqFjfxgwI,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,52.5,3146.0,True,train,3,4,1,2,1,0,"Rec 1 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_004_ggxY20cXql8,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,47.9,2873.0,True,test,-1,4,0,4,1,0,"Lec 3 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_005_Mx0uXIBD-yA,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.3,3015.0,True,train,0,0,4,2,1,0,"Lec 4 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_006_nx6NnzIGrKE,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,57.7,3459.0,True,test,-1,4,3,3,0,1,"Rec 2 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_007_B8is52oxHBw,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,51.0,3056.0,True,train,1,3,2,4,0,1,"Lec 5 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_008_WbWb0u8bJrU,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,49.4,2961.0,True,train,4,4,4,0,0,1,"Lec 6 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_009_Fixc8hVo_cY,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.4,3020.0,True,train,4,4,0,3,1,0,"Rec 3 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_010_5gt2WDBl8-0,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.0,2995.0,True,train,4,0,4,3,1,0,"Lec 7 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_011_7BpomdjZ_Os,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.4,3021.0,True,train,3,1,4,3,0,1,"Rec 4 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_012_GmkRmETGghw,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.2,3007.0,True,train,3,3,0,1,0,0,"Lec 8 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_013_6wTuOMgTrU4,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,48.1,2884.0,True,train,2,2,1,3,1,0,"Lec 9 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_014_pjLbxB9TXJs,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,44.9,2694.0,True,train,3,1,0,4,1,0,"Lec 10 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 201"
+10_015_FBpe3xFvPrQ,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,49.6,2973.0,True,train,0,4,3,2,1,0,"Lec 11 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 201"
+10_016_ZFc_utdoexI,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,53.6,3215.0,True,train,4,3,3,0,1,0,"Rec 5 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 2011"
+10_017_C2BBAW78fYg,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.4,3021.0,True,train,1,1,4,0,1,0,"Lec 12 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 201"
+10_018_8I0BmT1ccuw,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,42.2,2529.0,True,train,2,1,4,4,1,0,Optional Recitation | MIT 6.00SC Introduction to Computer Science and Programmin
+10_019_hGQw3KJ7i6Q,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,42.8,2566.0,True,train,3,4,0,1,0,0,"Lec 13 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 201"
+10_020_ddtobc-AOK4,MIT 6.00SC — Intro to Computer Science,MEDIUM,5,50.8,3049.0,True,train,-1,4,1,1,1,0,"Lec 14 | MIT 6.00SC Introduction to Computer Science and Programming, Spring 201"
+11_001_1A_CAkYt3GY,Crash Course Philosophy,MEDIUM,5,10.6,632.0,False,train,1,4,4,2,0,0,What is Philosophy?: Crash Course Philosophy #1
+11_002_NKEhdsnKKHs,Crash Course Philosophy,MEDIUM,5,9.7,580.0,False,train,2,2,2,1,1,0,How to Argue - Philosophical Reasoning: Crash Course Philosophy #2
+11_003_-wrCpLJ1XAw,Crash Course Philosophy,MEDIUM,5,10.3,615.0,False,train,2,3,0,3,0,0,How to Argue - Induction & Abduction: Crash Course Philosophy #3
+11_004_IV-8YsyghbU,Crash Course Philosophy,MEDIUM,5,9.0,540.0,False,test,-1,1,2,2,0,0,Leonardo DiCaprio & The Nature of Reality: Crash Course Philosophy #4
+11_005_MLKrmw906TM,Crash Course Philosophy,MEDIUM,5,10.0,598.0,False,train,4,1,1,1,0,1,"Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5"
+11_006_5C-s4JrymKM,Crash Course Philosophy,MEDIUM,5,9.8,589.0,False,train,3,0,1,2,0,0,"Locke, Berkeley, & Empiricism: Crash Course Philosophy #6"
+11_007_kXhJ3hHK9hQ,Crash Course Philosophy,MEDIUM,5,10.2,609.0,False,test,-1,0,3,0,0,0,The Meaning of Knowledge: Crash Course Philosophy #7
+11_008_-X8Xfl0JdTQ,Crash Course Philosophy,MEDIUM,5,9.0,534.0,False,train,2,2,4,2,0,0,"Karl Popper, Science, & Pseudoscience: Crash Course Philosophy #8"
+11_009_FmTsS5xFA6k,Crash Course Philosophy,MEDIUM,5,9.2,550.0,False,train,4,0,2,1,1,0,Anselm & the Argument for God: Crash Course Philosophy #9
+11_010_TgisehuGOyY,Crash Course Philosophy,MEDIUM,5,10.4,623.0,False,train,0,0,4,3,1,0,Aquinas & the Cosmological Arguments: Crash Course Philosophy #10
+11_011_7e9v_fsZB6A,Crash Course Philosophy,MEDIUM,5,9.6,571.0,False,test,-1,0,0,3,1,0,Intelligent Design: Crash Course Philosophy #11
+11_012_gs_gY1K1AMU,Crash Course Philosophy,MEDIUM,5,10.5,629.0,False,train,4,4,1,1,1,0,What Is God Like?: Crash Course Philosophy #12
+11_013_9AzNEG1GB-k,Crash Course Philosophy,MEDIUM,5,10.0,601.0,False,train,2,3,4,2,0,0,The Problem of Evil: Crash Course Philosophy #13
+11_014_AYkhlXronNk,Crash Course Philosophy,MEDIUM,5,9.8,584.0,False,train,4,2,0,0,0,0,"Anti-Vaxxers, Conspiracy Theories, & Epistemic Responsibility: Crash Course Phil"
+11_015_S93jMOqF-oE,Crash Course Philosophy,MEDIUM,5,9.2,550.0,False,test,-1,1,1,1,1,0,Indiana Jones & Pascal's Wager: Crash Course Philosophy #15
+11_016_YaDvRdLMkHs,Crash Course Philosophy,MEDIUM,5,8.9,531.0,False,train,1,1,3,1,0,0,Existentialism: Crash Course Philosophy #16
+11_017_mjQwedC1WzI,Crash Course Philosophy,MEDIUM,5,9.0,538.0,False,train,0,0,2,1,1,0,Perspectives on Death: Crash Course Philosophy #17
+11_018_-TFCMK4i2lo,Crash Course Philosophy,MEDIUM,5,9.2,546.0,False,train,3,0,2,2,1,0,Batman & Identity: Crash Course Philosophy #18
+11_019_trqDnLNRuSc,Crash Course Philosophy,MEDIUM,5,8.5,510.0,False,train,0,2,4,0,0,0,Personal Identity: Crash Course Philosophy #19
+11_020_17WiQ_tNld4,Crash Course Philosophy,MEDIUM,5,9.7,581.0,False,train,3,4,2,0,0,0,Arguments Against Personal Identity: Crash Course Philosophy #20
+12_001_ZA-tUyM_y7s,MIT 6.006 — Introduction to Algorithms,HIGH,7,45.6,2736.0,True,train,2,0,1,0,1,0,1. Algorithms and Computation
+12_002_CHhwJjR0mZA,MIT 6.006 — Introduction to Algorithms,HIGH,7,50.3,3015.0,True,train,2,0,1,4,1,0,2. Data Structures and Dynamic Arrays
+12_003_IBfWDYSffUU,MIT 6.006 — Introduction to Algorithms,HIGH,7,52.4,3140.0,True,train,1,3,1,1,1,0,10. Depth-First Search
+12_003_IPSaG9RRc-k,MIT 6.006 — Introduction to Algorithms,HIGH,7,86.6,5195.0,True,test,-1,2,1,2,0,1,Introduction to Algorithms - Problem Session 1: Asymptotic Behavior of Functions
+12_004_oS9aPzUNG-s,MIT 6.006 — Introduction to Algorithms,HIGH,7,52.9,3173.0,True,train,-1,1,3,1,0,1,3. Sets and Sorting
+12_005_Nu8YGneFCWE,MIT 6.006 — Introduction to Algorithms,HIGH,7,52.9,3172.0,True,train,0,0,0,1,1,0,4. Hashing
+12_006_KlQiwkhLBg0,MIT 6.006 — Introduction to Algorithms,HIGH,7,87.7,5257.0,True,train,0,4,1,4,0,0,"Problem Session 2 (MIT 6.006 Introduction to Algorithms, Spring 2020)"
+12_006_wEKFGdo4Sck,MIT 6.006 — Introduction to Algorithms,HIGH,7,84.0,5038.0,True,train,4,1,3,2,0,0,Quiz 3 Review
+12_007_2NMtS1ecb3o,MIT 6.006 — Introduction to Algorithms,HIGH,7,55.6,3332.0,True,train,2,2,2,4,1,0,20. Course Review
+12_007_yndgIDO0zQQ,MIT 6.006 — Introduction to Algorithms,HIGH,7,52.0,3114.0,True,test,-1,4,3,1,1,0,5. Linear Sorting
+12_008_g0bXSXuLVb0,MIT 6.006 — Introduction to Algorithms,HIGH,7,86.5,5186.0,True,train,2,3,4,2,1,0,Problem Session 3
+12_009_76dhtgZt38A,MIT 6.006 — Introduction to Algorithms,HIGH,7,51.0,3055.0,True,train,0,2,3,1,1,0,"6. Binary Trees, Part 1"
+12_010_U1JYwHcFfso,MIT 6.006 — Introduction to Algorithms,HIGH,7,54.1,3246.0,True,train,0,1,3,2,0,0,"7. Binary Trees, Part 2: AVL"
+12_011_MAyraVVYB64,MIT 6.006 — Introduction to Algorithms,HIGH,7,89.8,5384.0,True,train,-1,0,0,0,0,0,Problem Session 4
+12_012_Xnpo1atN-Iw,MIT 6.006 — Introduction to Algorithms,HIGH,7,50.8,3049.0,True,train,2,0,2,4,1,0,8. Binary Heaps
+12_013_oFVYVzlvk9c,MIT 6.006 — Introduction to Algorithms,HIGH,7,52.9,3170.0,True,train,2,4,4,0,1,0,9. Breadth-First Search
+12_014_e98MPnMHLxE,MIT 6.006 — Introduction to Algorithms,HIGH,7,85.6,5130.0,True,train,3,3,3,3,0,0,Quiz 1 review
+12_015_IBfWDYSffUU,MIT 6.006 — Introduction to Algorithms,HIGH,7,,,False,excluded,-1,-1,-1,-1,0,0,10. Depth-First Search
+12_016_5cF5Bgv59Sc,MIT 6.006 — Introduction to Algorithms,HIGH,7,57.5,3450.0,True,train,3,2,1,2,1,0,11. Weighted Shortest Paths
+12_017_ZLdooNwP7Pw,MIT 6.006 — Introduction to Algorithms,HIGH,7,88.4,5298.0,True,test,-1,3,4,2,1,0,Problem Session 5
+12_018_f9cVS_URPc0,MIT 6.006 — Introduction to Algorithms,HIGH,7,57.7,3457.0,True,train,4,1,0,3,0,0,12. Bellman-Ford
+12_019_NSHizBK9JD8,MIT 6.006 — Introduction to Algorithms,HIGH,7,57.4,3439.0,True,train,1,0,2,1,0,1,13. Dijkstra
+12_020_Md9QOXomxFs,MIT 6.006 — Introduction to Algorithms,HIGH,7,86.5,5186.0,True,train,1,1,4,4,1,0,Problem Session 7
+13_001_p2J7wSuFRl8,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,46.0,2761.0,True,train,4,3,0,2,0,0,1. Course introduction
+13_002_gh-6HyTRNNY,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,41.6,2495.0,True,train,1,1,2,3,1,0,2. The nature of persons: dualism vs. physicalism
+13_003_GR63MMAi-fs,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,45.8,2745.0,True,train,1,3,1,0,2,0,"3. Arguments for the existence of the soul, Part I"
+13_004_AGXYeV2v5fU,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,49.1,2941.0,True,train,3,4,4,4,1,0,"4. Introduction to Plato's Phaedo; Arguments for the existence of the soul, Part"
+13_005_CWVlorPM3rA,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,48.0,2879.0,True,test,-1,2,2,3,0,0,"5. Arguments for the existence of the soul, Part III: Free will and near-death e"
+13_006_M6_J79ZsXko,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,35.7,2139.0,True,train,4,0,0,0,1,0,"6.  Arguments for the existence of the soul, Part IV; Plato, Part I"
+13_007_B_ES5Y6qchA,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,46.6,2795.0,True,train,3,4,0,1,1,1,"7. Plato, Part II: Arguments for the immortality of the soul"
+13_008_oJzGgp-hoKc,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,49.9,2991.0,True,train,0,4,1,4,1,0,"8. Plato, Part III: Arguments for the immortality of the soul (cont.)"
+13_009_borZuyV0uk8,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,50.3,3017.0,True,test,-1,0,2,2,1,0,"9. Plato, Part IV: Arguments for the immortality of the soul (cont.)"
+13_010_00KDsArsQ3A,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,49.8,2987.0,True,train,0,1,4,0,1,0,"10. Personal identity, Part I: Identity across space and time and the soul theor"
+13_011_ifIbyexApas,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,50.6,3032.0,True,test,-1,2,2,3,1,0,"11. Personal identity, Part II: The body theory and the personality theory"
+13_012_rzbJ5nkAVfE,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,51.8,3108.0,True,train,4,2,2,4,0,0,"12. Personal identity, Part III: Objections to the personality theory"
+13_013_OGA0Yo-SoPM,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,48.9,2930.0,True,train,1,0,4,2,0,0,"13. Personal identity, Part IV; What matters?"
+13_014_0_vqoz05W-0,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,47.3,2835.0,True,train,0,4,3,3,0,0,"14. What matters (cont.); The nature of death, Part I"
+13_015_DnYt2hiOR8c,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,44.2,2652.0,True,train,0,4,3,1,0,0,15. The nature of death (cont.); Believing you will die
+13_016_yJVpJ588ASc,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,49.8,2988.0,True,test,-1,1,4,4,1,0,"16. Dying alone; The badness of death, Part I"
+13_017_t7knGxL5DaU,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,51.6,3094.0,True,train,3,3,0,2,0,0,"17. The badness of death, Part II: The deprivation account"
+13_018_ZzuVMZM4TyI,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,50.6,3032.0,True,train,3,4,2,0,1,0,"18. The badness of death, Part III; Immortality, Part I"
+13_019_6vj0LdtAaZA,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,49.0,2938.0,True,train,2,2,4,0,0,0,"19. Immortality Part II; The value of life, Part I"
+13_020_f_55cmhHq3g,Yale PHIL 176 — Death (Shelly Kagan),HIGH,7,50.6,3037.0,True,train,4,1,0,3,1,0,"20. The value of life, Part II; Other bad aspects of death, Part I"
+14_001_Uo28HOrhipc,MIT 8.01 — Physics (Walter Lewin),HIGH,8,3.0,176.0,False,test,-1,3,0,0,0,0,"Introduction | 8.01 Classical Mechanics, Fall 1999 (Walter Lewin)"
+14_002_X9c0MRooBzQ,MIT 8.01 — Physics (Walter Lewin),HIGH,8,38.2,2289.0,True,train,4,2,1,0,2,0,"Lec 01: Units, Dimensions, and Scaling Arguments | 8.01 Classical Mechanics (Wal"
+14_003_8tTwp4XX-5Y,MIT 8.01 — Physics (Walter Lewin),HIGH,8,51.2,3066.0,True,test,-1,2,3,3,1,0,"Lec 02: Introduction to Kinematics | 8.01 Classical Mechanics, Fall 1999 (Walter"
+14_004_hgkKE8szT18,MIT 8.01 — Physics (Walter Lewin),HIGH,8,49.7,2978.0,True,train,3,0,3,3,1,0,"Lec 03: Vectors | 8.01 Classical Mechanics, Fall 1999 (Walter Lewin)"
+14_005_92Em8p6Qzmo,MIT 8.01 — Physics (Walter Lewin),HIGH,8,52.0,3119.0,True,train,2,3,1,1,1,0,"Lec 04: The Motion of Projectiles | 8.01 Classical Mechanics, Fall 1999 (Walter "
