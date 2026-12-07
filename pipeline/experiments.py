@@ -95,18 +95,21 @@ GRID_FEATURES = ["time", "brain", "orig", "parcels", "parcels_pca", "parcels_ori
 _PARCELS = None
 
 
+def parcel_files():
+    """brain_features.parquet (extract_features.py) + brain_features_extra.parquet (tribe_inference.py)."""
+    base = Path("/kaggle/input") if ON_KAGGLE else ROOT / "data" / "build"
+    return sorted(base.rglob("brain_features*.parquet"))
+
+
 def parcels_file():
-    if ON_KAGGLE:
-        return next(Path("/kaggle/input").rglob("brain_features.parquet"), None)
-    p = ROOT / "data" / "build" / "brain_features.parquet"
-    return p if p.exists() else None
+    return next(iter(parcel_files()), None)
 
 
 def add_parcels(df: pd.DataFrame, expanding: bool) -> pd.DataFrame:
     """Join the 148 Destrieux parcel means and z-score them within each lecture."""
     global _PARCELS
     if _PARCELS is None:
-        _PARCELS = pd.read_parquet(parcels_file())
+        _PARCELS = pd.concat(map(pd.read_parquet, parcel_files())).drop_duplicates(["lecture_id", "second"])
         _PARCELS = _PARCELS[["lecture_id", "second"] + [c for c in _PARCELS if c.startswith("p_")]]
     cols = [c for c in _PARCELS if c.startswith("p_")]
     df = df.merge(_PARCELS, on=["lecture_id", "second"], how="left")

@@ -59,8 +59,11 @@ def load(dedup: bool) -> pd.DataFrame:
         df = pd.read_csv(SRC / f"{name}.csv")
         return df.drop_duplicates() if dedup else df
 
-    df = read("cognitive_load_dataset_full").drop(
-        columns=["broca_dmn_ratio", "lang_cog_ratio", "composite_load"])
+    df = read("cognitive_load_dataset_full")
+    extra = SRC / "cognitive_load_dataset_extra.csv"  # lectures added by tribe_inference.py
+    if dedup and extra.exists():  # clean mode only: the faithful replica stays exactly Dataiku's input
+        df = pd.concat([df, pd.read_csv(extra).drop_duplicates()], ignore_index=True)
+    df = df.drop(columns=["broca_dmn_ratio", "lang_cog_ratio", "composite_load"])
     for name in ["nlp_scores", "visual_scores", "gpt2_scores"]:
         df = df.merge(read(name), on=KEY, how="left")
     return df

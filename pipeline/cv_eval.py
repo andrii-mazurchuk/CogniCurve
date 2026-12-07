@@ -70,7 +70,8 @@ def load(z_folder, expanding):
     df = pd.concat([pd.read_csv(b / z_folder / "train.csv"), pd.read_csv(b / z_folder / "test.csv")])
     df = df.sort_values(["lecture_id", "second"]).reset_index(drop=True)
     df["nlp_windowed"] = df["nlp_windowed"].fillna(df["nlp_windowed"].median())
-    p = pd.read_parquet(find("brain_features.parquet"))
+    files = list(Path("/kaggle/input").rglob("brain_features*.parquet")) if ON_KAGGLE else list((ROOT / "data" / "build").glob("brain_features*.parquet"))
+    p = pd.concat(map(pd.read_parquet, files)).drop_duplicates(["lecture_id", "second"])  # + extra lectures
     cols = [c for c in p if c.startswith("p_")]
     df = df.merge(p[["lecture_id", "second"] + cols], on=["lecture_id", "second"], how="left")
     g = df.groupby("lecture_id", sort=False)[cols]
