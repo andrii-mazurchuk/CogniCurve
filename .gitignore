@@ -89,3 +89,4 @@ data/*/
 # Large prediction dumps (regenerate with pipeline/train.py)
 results/pred_*.csv
 kaggle/*/*.py
+data/kaggle_code/
