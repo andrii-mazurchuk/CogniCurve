@@ -50,6 +50,14 @@ def install():
         subprocess.run(pip + ["exca<0.5.26"], check=True)  # newer exca breaks neuralset (see notebook)
         subprocess.run(pip + ["tribev2 @ git+https://github.com/facebookresearch/tribev2.git", "nilearn"], check=True)
         subprocess.run(pip + ["numba>=0.61", "scipy>=1.13"], check=True)  # numpy-2 compatibility
+        # tribev2 can pull a torchaudio built for another torch ("undefined symbol:
+        # aoti_torch_abi_version"). Reinstall torchaudio for exactly the installed torch + CUDA.
+        ver = subprocess.run([sys.executable, "-c", "import torch; print(torch.__version__)"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        base, _, cuda = ver.partition("+")
+        index = f"https://download.pytorch.org/whl/{cuda or 'cpu'}"
+        print(f"torch {ver} -> torchaudio=={base} from {index}", flush=True)
+        subprocess.run(pip + ["--force-reinstall", "--no-deps", f"torchaudio=={base}", "--index-url", index], check=True)
 
 
 def hf_token():
@@ -105,7 +113,8 @@ def main():
     man = pd.read_csv(hf_hub_download(SRC_REPO, "enriched_manifest.csv", repo_type="dataset", token=token))
     man = man.drop_duplicates("lecture_id")
     have = {Path(f).stem for f in api.list_repo_files(OUT_REPO, repo_type="dataset") if f.startswith("activations_raw/")}
-    done = set(pd.read_csv(OUT / "tribe_log.csv").lecture_id) if (OUT / "tribe_log.csv").exists() else set()
+    log = OUT / "tribe_log.csv"
+    done = set(pd.read_csv(log).query("error.isna() or error == ''", engine="python").lecture_id) if log.exists() else set()  # retry failures
     todo = man[~man.lecture_id.isin(have | done)].copy()
     todo["prio"] = todo.source_name.map(lambda s: next((i for i, c in enumerate(COURSE_PRIORITY) if str(s).startswith(c)), 9))
     todo = todo.sort_values(["prio", "lecture_id"]).head(args.limit or len(todo))
@@ -121,8 +130,12 @@ def main():
     rois = dict(np.load(roi_file()))
     A, parcel_names = parcel_matrix(np)
     can_upload = True
+    fails_in_a_row = 0
 
     for i, lec in enumerate(todo.itertuples()):
+        if fails_in_a_row >= 3:
+            print("3 failures in a row: stopping (systemic error, see above)", flush=True)
+            break
         lid = lec.lecture_id
         try:
             mp4 = hf_hub_download(SRC_REPO, lec.filename, repo_type="dataset", token=token, local_dir="/tmp/clips")
@@ -145,7 +158,9 @@ def main():
             print(f"[{i + 1}/{len(todo)}] {lid} FAILED: {e}", flush=True)
             pd.DataFrame([{"lecture_id": lid, "video_s": None, "compute_s": None, "error": str(e)[:200]}]).to_csv(
                 OUT / "tribe_log.csv", mode="a", header=not (OUT / "tribe_log.csv").exists(), index=False)
+            fails_in_a_row += 1
             continue
+        fails_in_a_row = 0
 
         T, dur = preds.shape[0], float(lec.duration_s)
         t = np.arange(3, T)
