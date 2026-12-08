@@ -35,7 +35,7 @@ from pathlib import Path
 
 LIMIT_DEFAULT = None  # kaggle runs take no arguments; scripts/kaggle_push.sh may override
 ON_KAGGLE = Path("/kaggle/input").exists()
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path.cwd()  # notebooks have no __file__
 SRC_REPO = os.environ.get("HF_SOURCE_REPO", "AndriiMazurchuk/PUM-clips")
 OUT_REPO = os.environ.get("HF_OUTPUT_REPO", "AndriiMazurchuk/TribeV2-Lectures")
 OUT = Path("/kaggle/working/results") if ON_KAGGLE else ROOT / "data" / "tribe_out"
@@ -96,7 +96,7 @@ def parcel_matrix(np):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=LIMIT_DEFAULT)
-    args = ap.parse_args()
+    args, _ = ap.parse_known_args()  # notebooks pass their own -f flag
     install()
     os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     import numpy as np

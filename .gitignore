@@ -90,3 +90,4 @@ data/*/
 results/pred_*.csv
 kaggle/*/*.py
 data/kaggle_code/
+kaggle/*/*.ipynb
