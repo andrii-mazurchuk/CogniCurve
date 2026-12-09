@@ -94,6 +94,35 @@ def plot_dataiku_test():
     print("wrote", OUT / "dataiku_test_arcs.png")
 
 
+def plot_final():
+    """Final headline model on the held-out test lectures (results/final_test_arcs.json)."""
+    path = ROOT / "results" / "final_test_arcs.json"
+    if not path.exists():
+        return
+    lec = sorted(json.loads(path.read_text()), key=lambda l: (-(len(l["minutes"])), l["lecture_id"]))
+    lec = [l for l in lec if len(l["minutes"]) >= 30] + [l for l in lec if len(l["minutes"]) < 30][:4]
+    cols, rows = 5, math.ceil(len(lec) / 5)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 3.4, rows * 2.3), squeeze=False)
+    for ax, l in zip(axes.flat, lec):
+        ax.plot(l["minutes"], l["time_only"], color="#9aa6af", lw=1, label="time-only")
+        ax.plot(l["minutes"], l["actual"], color="#1b2228", lw=1.8, label="actual")
+        ax.plot(l["minutes"], l["predicted"], color="#c2573a", lw=1.8, ls="--", label="model")
+        r = "n/a" if l["r"] is None else f"{l['r']:+.2f}"
+        t = "n/a" if l["r_time_only"] is None else f"{l['r_time_only']:+.2f}"
+        ax.set_title(f"{l['lecture_id'][:6]} {l['band']} · r {r} (t {t})", fontsize=8, color=BAND.get(l["band"], "black"))
+        ax.tick_params(labelsize=6)
+    for ax in axes.flat[len(lec):]:
+        ax.axis("off")
+    axes.flat[0].legend(fontsize=6, loc="upper left")
+    fig.suptitle("Final model on held-out test lectures (long first) · target: GPT-2 half · "
+                 "brain-parcel PCs · 5-min smoothed · t = time-only r", fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.savefig(OUT / "final_test_arcs.png", dpi=110)
+    plt.close(fig)
+    print("wrote", OUT / "final_test_arcs.png")
+
+
 if __name__ == "__main__":
     main()
     plot_dataiku_test()
+    plot_final()

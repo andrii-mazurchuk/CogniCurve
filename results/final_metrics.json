@@ -1,0 +1,54 @@
+{
+  "headline": {
+    "target": "gpt2_perplexity_z",
+    "features": "20 parcel PCs",
+    "z": "expanding",
+    "per_second_r2": 0.0008,
+    "per_second_r2_time_only": -0.005,
+    "all": {
+      "lectures": 61,
+      "median_r": 0.273,
+      "share_r_gt_0.5": 0.29,
+      "time_only_median_r": 0.22,
+      "beats_time_only": 0.565
+    },
+    "long": {
+      "lectures": 26,
+      "median_r": 0.237,
+      "share_r_gt_0.5": 0.077,
+      "time_only_median_r": 0.14,
+      "beats_time_only": 0.654
+    }
+  },
+  "report": {
+    "target": "multimodal_label",
+    "features": [
+      "second_normalized",
+      "nlp_windowed",
+      "mPFC_z",
+      "dlPFC_activation_z",
+      "broca_activation_z",
+      "stg_activation_z",
+      "dmn_activation_z",
+      "insula_activation_z",
+      "global_activation_z"
+    ],
+    "z": "whole",
+    "per_second_r2": 0.0286,
+    "per_second_r2_time_only": -0.0,
+    "all": {
+      "lectures": 62,
+      "median_r": 0.263,
+      "share_r_gt_0.5": 0.323,
+      "time_only_median_r": 0.202,
+      "beats_time_only": 0.484
+    },
+    "long": {
+      "lectures": 26,
+      "median_r": 0.171,
+      "share_r_gt_0.5": 0.115,
+      "time_only_median_r": 0.155,
+      "beats_time_only": 0.654
+    }
+  }
+}
