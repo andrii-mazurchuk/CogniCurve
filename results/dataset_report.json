@@ -40,13 +40,13 @@
    }
   },
   "nlp_scores": {
-   "rows": 497049,
+   "rows": 567316,
    "cols": [
     "lecture_id",
     "second",
     "nlp_windowed"
    ],
-   "lectures": 286,
+   "lectures": 309,
    "duplicate_rows": 27824,
    "nulls": {}
   },
@@ -68,13 +68,13 @@
    }
   },
   "gpt2_scores": {
-   "rows": 497049,
+   "rows": 567316,
    "cols": [
     "lecture_id",
     "second",
     "gpt2_perplexity"
    ],
-   "lectures": 286,
+   "lectures": 309,
    "duplicate_rows": 27824,
    "nulls": {}
   },
@@ -123,24 +123,22 @@
   },
   {
    "stage": "Processed by TRIBE v2 (have activations)",
-   "lectures": 241
+   "lectures": 314
   },
   {
    "stage": "Clean set (one id per YouTube video)",
-   "lectures": 239
+   "lectures": 312
   },
   {
    "stage": "Clean train",
-   "lectures": 192
+   "lectures": 250
   },
   {
    "stage": "Clean test",
-   "lectures": 47
+   "lectures": 62
   }
  ],
- "not_processed_by_band": {
-  "HIGH": 73
- },
+ "not_processed_by_band": {},
  "lectures": [
   {
    "id": "01_001_RBsY88Lir-A",
@@ -154,7 +152,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "01_002_8yOoOL9PC-o",
@@ -168,7 +166,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "01_003_N35IugBYH04",
@@ -182,7 +180,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "01_004_bwWW3sbk4EU",
@@ -196,7 +194,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "01_005_4dn7TEjnbPY",
@@ -224,7 +222,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "01_007_mCh6j2E8xLY",
@@ -238,7 +236,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "01_008_YEaSxhcns7Y",
@@ -252,7 +250,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "01_009_cSKGa_7XJkg",
@@ -266,7 +264,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "01_010_yOgAbKJGrTA",
@@ -280,7 +278,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "01_011_8yOoOL9PC-o",
@@ -308,7 +306,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "01_013_m8bDCaPhOek",
@@ -322,7 +320,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "01_014_tCeklW2e6_E",
@@ -336,7 +334,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "01_015_jv4bWkoG4k8",
@@ -350,7 +348,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "01_016_W8O131s31Rg",
@@ -364,7 +362,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "01_017_W5w75eGTnag",
@@ -378,7 +376,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "01_018__YqYtdPUis4",
@@ -392,7 +390,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "02_001_2wXjSyoWmeg",
@@ -406,7 +404,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "02_002_lJ_sMuJvpUA",
@@ -420,7 +418,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "02_003_6FWmdzmcYMg",
@@ -448,7 +446,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "02_005_-O5kNPlUV7w",
@@ -462,7 +460,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "03_001_u4b_KmmUR8Q",
@@ -476,7 +474,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "03_002_6E9WU9TGrec",
@@ -490,7 +488,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 2
   },
   {
    "id": "03_003_o69TvQqyGdg",
@@ -504,7 +502,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "03_004_TTYOQ05oDOI",
@@ -518,7 +516,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "03_005_p47tZLJbdag",
@@ -532,7 +530,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "03_006_5vKGU3aEGss",
@@ -546,7 +544,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "03_007_Eytc9ZaNWyc",
@@ -560,7 +558,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "03_008_3EiSymRrKI4",
@@ -574,7 +572,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "03_009_bO7FQsCcbD8",
@@ -588,7 +586,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "03_010_r161cLYzuDI",
@@ -602,7 +600,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "03_011__3Ox6vGteek",
@@ -630,7 +628,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "03_013_RNftCCwAol0",
@@ -644,7 +642,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "03_014_Ajn9g5Gsv98",
@@ -672,7 +670,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "03_016_t62fUZJvjOs",
@@ -700,7 +698,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "03_018_tkdF8pOFUfI",
@@ -714,7 +712,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "03_019_roNmeOOJCDY",
@@ -728,7 +726,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "03_020_25HHVDOaGeE",
@@ -756,7 +754,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "04_002_9WZ06pTuqV0",
@@ -770,7 +768,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "04_003_YLY7oB_fttM",
@@ -784,7 +782,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "04_004_POOvmkhlUD4",
@@ -812,7 +810,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "04_006_5OpiUD3qtY8",
@@ -826,7 +824,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 2
   },
   {
    "id": "04_007_1U0N4SGL46A",
@@ -840,7 +838,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "04_008_sL4JK_bDo0A",
@@ -854,7 +852,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "04_009_ynHIlx5RgtI",
@@ -868,7 +866,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "04_010_hKsGmyhsKFA",
@@ -896,7 +894,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "04_012_J9aV4Zn8JJE",
@@ -910,7 +908,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "04_013_P2gHUcwZbYk",
@@ -938,7 +936,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "04_015_uvA3DUJCxpY",
@@ -952,7 +950,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "04_016_nASqSOtXkhk",
@@ -980,7 +978,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "04_018_3MrYk3kCUGk",
@@ -994,7 +992,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "04_019_y4CIn0jweuc",
@@ -1008,7 +1006,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "04_020_v3_EezKE0WI",
@@ -1022,7 +1020,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "05_001_QnQe0xW_JY4",
@@ -1036,7 +1034,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "05_002_HVT3Y3_gHGg",
@@ -1078,7 +1076,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "05_005_dPKvHrD1eS4",
@@ -1092,7 +1090,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "05_006_9UvlqAVCoqY",
@@ -1106,7 +1104,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "05_007_00jbG_cfGuQ",
@@ -1134,7 +1132,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "05_009_CBezq1fFUEA",
@@ -1148,7 +1146,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "05_010_8kK2zwjRV0M",
@@ -1162,7 +1160,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "05_011_itsb2SqR-R0",
@@ -1176,7 +1174,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "05_012_L0k-enzoeOM",
@@ -1190,7 +1188,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "05_013_qCLmR9-YY7o",
@@ -1204,7 +1202,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "05_014_aTftyFboC_M",
@@ -1218,7 +1216,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "05_015_2oKlKmrbLoU",
@@ -1232,7 +1230,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "05_016_k_9MTZgAhv0",
@@ -1260,7 +1258,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "05_018_WhFKPaRnTdQ",
@@ -1274,7 +1272,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "05_019_F38BmgPcZ_I",
@@ -1302,7 +1300,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "06_001_fNk_zzaMoSs",
@@ -1316,7 +1314,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "06_002_k7RM-ot2NWY",
@@ -1330,7 +1328,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "06_003_kYB8IZa5AuE",
@@ -1344,7 +1342,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 1
+   "fold": 2
   },
   {
    "id": "06_004_XkY2DOUCWMU",
@@ -1358,7 +1356,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "06_005_rHLEWRxRGiM",
@@ -1372,7 +1370,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "06_006_Ip3X9LOh2dk",
@@ -1386,7 +1384,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "06_007_uQhTuRlWMxw",
@@ -1397,7 +1395,7 @@
    "minutes": 12.1,
    "seconds": 726,
    "long": false,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
    "fold": 3
@@ -1414,7 +1412,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "06_009_LyGKycYT2v0",
@@ -1456,7 +1454,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "06_012_jBsC34PxzoM",
@@ -1470,7 +1468,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "06_013_P2LTAUO1TdA",
@@ -1484,7 +1482,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "06_014_PFDu9oVAE-g",
@@ -1498,7 +1496,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "06_015_e50Bj7jn9IQ",
@@ -1512,7 +1510,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "06_016_TgKwz5Ikpc8",
@@ -1540,7 +1538,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "07_002_Hfz1bwK5C4o",
@@ -1554,7 +1552,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "07_003_C1pHvEAKmLA",
@@ -1568,7 +1566,7 @@
    "label_null": 1.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "07_004_N9VIsauE0RA",
@@ -1582,7 +1580,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "07_005_Z9b8nnvpim0",
@@ -1593,7 +1591,7 @@
    "minutes": 4.8,
    "seconds": 286,
    "long": false,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
    "fold": 2
@@ -1610,7 +1608,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "07_007_BMNj7-Okclk",
@@ -1638,7 +1636,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "07_009_L-0LuSw2bTM",
@@ -1652,7 +1650,7 @@
    "label_null": 1.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "07_010_v5YT8GlSxoU",
@@ -1680,7 +1678,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "07_012_-JTw7gNwT6Y",
@@ -1694,7 +1692,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "07_013_DK1lCc9b7bg",
@@ -1708,7 +1706,7 @@
    "label_null": 1.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "07_014_cNm196bVE5A",
@@ -1722,7 +1720,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "07_015_GiB9Mkgkrek",
@@ -1736,7 +1734,7 @@
    "label_null": 1.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "07_016_6ycEasF48zI",
@@ -1750,7 +1748,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "07_017_FPh6EDv0Eew",
@@ -1778,7 +1776,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "07_019_t2AeULH_Ijw",
@@ -1806,7 +1804,7 @@
    "label_null": 1.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "08_001_cY_o4A1wzsg",
@@ -1820,7 +1818,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "08_002_eVtCO84MDj8",
@@ -1862,7 +1860,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "08_005_2OSrvzNW9FE",
@@ -1890,7 +1888,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "08_007_OWXoRSIxyIU",
@@ -1904,7 +1902,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "08_008_2awbKQ2DLRE",
@@ -1918,7 +1916,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "08_009_vWVZ6APXM4w",
@@ -1932,7 +1930,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "08_010_vqDbMEdLiCs",
@@ -1946,7 +1944,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "08_011_aRhkQTQxm4w",
@@ -1960,7 +1958,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "08_012_BickMFHAZR0",
@@ -1974,7 +1972,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 1
+   "fold": 2
   },
   {
    "id": "08_013_8bTdMmNZm2M",
@@ -1988,7 +1986,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "08_014_YJbKieEC49M",
@@ -2002,7 +2000,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "09_001_CBYhVcO4WgI",
@@ -2016,7 +2014,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "09_002_CVfnkM44Urs",
@@ -2030,7 +2028,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "09_003_ii1jcLg-eIQ",
@@ -2041,10 +2039,10 @@
    "minutes": 48.1,
    "seconds": 2885,
    "long": true,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "09_004_yP176MBG9Tk",
@@ -2058,7 +2056,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "09_005_5_0dVHMpJlo",
@@ -2072,7 +2070,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "09_006_n_yHZ_vKjno",
@@ -2086,7 +2084,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "09_007_sz_LgBAGYyo",
@@ -2100,7 +2098,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "09_008_oQOC-qy-GDY",
@@ -2114,7 +2112,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "09_009_uFX95HahaUs",
@@ -2128,7 +2126,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "09_010_RfWgVWGEuGE",
@@ -2156,7 +2154,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "09_012_tFVDjrvQJdw",
@@ -2170,7 +2168,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "09_013_dQ7ZvO5DpIw",
@@ -2184,7 +2182,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "09_014_6fQHLK1aIBs",
@@ -2198,7 +2196,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "09_015_uVhTvQXfibU",
@@ -2212,7 +2210,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "09_016_qAws7eXItMk",
@@ -2226,7 +2224,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "09_017_F4K_qVlYQkg",
@@ -2254,7 +2252,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "09_019_SHAh6WKBgiE",
@@ -2268,7 +2266,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "09_020_59ZQ-rf6iIc",
@@ -2282,7 +2280,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "10_001_bX3jvD7XFPs",
@@ -2296,7 +2294,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "10_002_SLvTCHhu5SE",
@@ -2310,7 +2308,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "10_003_88fqFjfxgwI",
@@ -2324,7 +2322,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "10_004_ggxY20cXql8",
@@ -2338,7 +2336,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "10_005_Mx0uXIBD-yA",
@@ -2352,7 +2350,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "10_006_nx6NnzIGrKE",
@@ -2366,7 +2364,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "10_007_B8is52oxHBw",
@@ -2380,7 +2378,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "10_008_WbWb0u8bJrU",
@@ -2394,7 +2392,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "10_009_Fixc8hVo_cY",
@@ -2408,7 +2406,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "10_010_5gt2WDBl8-0",
@@ -2422,7 +2420,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "10_011_7BpomdjZ_Os",
@@ -2436,7 +2434,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "10_012_GmkRmETGghw",
@@ -2450,7 +2448,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "10_013_6wTuOMgTrU4",
@@ -2464,7 +2462,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "10_014_pjLbxB9TXJs",
@@ -2478,7 +2476,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "10_015_FBpe3xFvPrQ",
@@ -2492,7 +2490,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "10_016_ZFc_utdoexI",
@@ -2506,7 +2504,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "10_017_C2BBAW78fYg",
@@ -2520,7 +2518,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "10_018_8I0BmT1ccuw",
@@ -2548,7 +2546,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "10_020_ddtobc-AOK4",
@@ -2559,10 +2557,10 @@
    "minutes": 50.8,
    "seconds": 3049,
    "long": true,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "11_001_1A_CAkYt3GY",
@@ -2576,7 +2574,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "11_002_NKEhdsnKKHs",
@@ -2590,7 +2588,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "11_003_-wrCpLJ1XAw",
@@ -2604,7 +2602,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "11_004_IV-8YsyghbU",
@@ -2618,7 +2616,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "11_005_MLKrmw906TM",
@@ -2632,7 +2630,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "11_006_5C-s4JrymKM",
@@ -2646,7 +2644,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "11_007_kXhJ3hHK9hQ",
@@ -2660,7 +2658,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "11_008_-X8Xfl0JdTQ",
@@ -2674,7 +2672,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "11_009_FmTsS5xFA6k",
@@ -2688,7 +2686,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "11_010_TgisehuGOyY",
@@ -2702,7 +2700,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "11_011_7e9v_fsZB6A",
@@ -2716,7 +2714,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "11_012_gs_gY1K1AMU",
@@ -2730,7 +2728,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "11_013_9AzNEG1GB-k",
@@ -2758,7 +2756,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "11_015_S93jMOqF-oE",
@@ -2772,7 +2770,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "11_016_YaDvRdLMkHs",
@@ -2800,7 +2798,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "11_018_-TFCMK4i2lo",
@@ -2842,7 +2840,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "12_001_ZA-tUyM_y7s",
@@ -2870,7 +2868,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "12_003_IBfWDYSffUU",
@@ -2884,7 +2882,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "12_003_IPSaG9RRc-k",
@@ -2898,7 +2896,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "test",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "12_004_oS9aPzUNG-s",
@@ -2909,10 +2907,10 @@
    "minutes": 52.9,
    "seconds": 3173,
    "long": true,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "12_005_Nu8YGneFCWE",
@@ -2926,7 +2924,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 1
   },
   {
    "id": "12_006_KlQiwkhLBg0",
@@ -2940,7 +2938,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "12_006_wEKFGdo4Sck",
@@ -2954,7 +2952,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "12_007_2NMtS1ecb3o",
@@ -2968,7 +2966,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "12_007_yndgIDO0zQQ",
@@ -2982,7 +2980,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "12_008_g0bXSXuLVb0",
@@ -2996,7 +2994,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "12_009_76dhtgZt38A",
@@ -3010,7 +3008,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "12_010_U1JYwHcFfso",
@@ -3024,7 +3022,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 1
+   "fold": 0
   },
   {
    "id": "12_011_MAyraVVYB64",
@@ -3035,10 +3033,10 @@
    "minutes": 89.8,
    "seconds": 5384,
    "long": true,
-   "label_null": 1.0,
+   "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "12_012_Xnpo1atN-Iw",
@@ -3052,7 +3050,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "12_013_oFVYVzlvk9c",
@@ -3066,7 +3064,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "12_014_e98MPnMHLxE",
@@ -3080,7 +3078,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "12_015_IBfWDYSffUU",
@@ -3108,7 +3106,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 4
   },
   {
    "id": "12_017_ZLdooNwP7Pw",
@@ -3122,7 +3120,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 3
+   "fold": 4
   },
   {
    "id": "12_018_f9cVS_URPc0",
@@ -3136,7 +3134,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 1
+   "fold": 2
   },
   {
    "id": "12_019_NSHizBK9JD8",
@@ -3150,7 +3148,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "test",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "12_020_Md9QOXomxFs",
@@ -3164,7 +3162,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "13_001_p2J7wSuFRl8",
@@ -3178,7 +3176,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 2
   },
   {
    "id": "13_002_gh-6HyTRNNY",
@@ -3206,7 +3204,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x2",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "13_004_AGXYeV2v5fU",
@@ -3220,7 +3218,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 0
   },
   {
    "id": "13_005_CWVlorPM3rA",
@@ -3234,7 +3232,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 2
+   "fold": 3
   },
   {
    "id": "13_006_M6_J79ZsXko",
@@ -3248,7 +3246,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "13_007_B_ES5Y6qchA",
@@ -3262,7 +3260,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "both",
-   "fold": 4
+   "fold": 2
   },
   {
    "id": "13_008_oJzGgp-hoKc",
@@ -3276,7 +3274,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "13_009_borZuyV0uk8",
@@ -3290,7 +3288,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 3
   },
   {
    "id": "13_010_00KDsArsQ3A",
@@ -3304,7 +3302,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 4
   },
   {
    "id": "13_011_ifIbyexApas",
@@ -3318,7 +3316,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 2
+   "fold": 1
   },
   {
    "id": "13_012_rzbJ5nkAVfE",
@@ -3332,7 +3330,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 2
+   "fold": 0
   },
   {
    "id": "13_013_OGA0Yo-SoPM",
@@ -3346,7 +3344,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 0
+   "fold": 2
   },
   {
    "id": "13_014_0_vqoz05W-0",
@@ -3360,7 +3358,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 4
+   "fold": 3
   },
   {
    "id": "13_015_DnYt2hiOR8c",
@@ -3388,7 +3386,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "13_017_t7knGxL5DaU",
@@ -3402,7 +3400,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "unused",
-   "fold": 3
+   "fold": 1
   },
   {
    "id": "13_018_ZzuVMZM4TyI",
@@ -3416,7 +3414,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 4
+   "fold": 1
   },
   {
    "id": "13_019_6vj0LdtAaZA",
@@ -3444,7 +3442,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 1
+   "fold": 3
   },
   {
    "id": "14_001_Uo28HOrhipc",
@@ -3458,7 +3456,7 @@
    "label_null": 0.0,
    "clean": "test",
    "faithful": "unused",
-   "fold": 3
+   "fold": 0
   },
   {
    "id": "14_002_X9c0MRooBzQ",
@@ -3500,7 +3498,7 @@
    "label_null": 0.0,
    "clean": "train",
    "faithful": "train x1",
-   "fold": 0
+   "fold": 4
   },
   {
    "id": "14_005_92Em8p6Qzmo",
@@ -3515,35 +3513,1057 @@
    "clean": "train",
    "faithful": "train x1",
    "fold": 3
+  },
+  {
+   "id": "14_006_Usg_IPT5gJQ",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 05: Uniform Circular Motion | 8.01 Classical Mechanics, Fall 1999 (Walter Le",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 50.8,
+   "seconds": 3048,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "14_007_Xuj8iPVu7q0",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 06: Newton's First, Second, and Third Laws | 8.01 Classical Mechanics, Fall ",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 49.3,
+   "seconds": 2953,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "14_008_M0mxyPOMcw0",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 07: Weight, Perceived Gravity, and Weightlessnes | 8.01 Classical Mechanics ",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 50.0,
+   "seconds": 2998,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "14_009_lXhtdUMt6Ek",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 08: Frictional Forces | 8.01 Classical Mechanics, Fall 1999 (Walter Lewin)",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 48.1,
+   "seconds": 2884,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "14_010_DzO4qR9ZcXU",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 09: Review of Lectures 1 through 5 | 8.01 Classical Mechanics, Fall 1999 (Wa",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 50.2,
+   "seconds": 3009,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "14_011_klIlCfte0UM",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 10: Hooke's Law, Simple Harmonic Oscillator | 8.01 Classical Mechanics, Fall",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 49.5,
+   "seconds": 2966,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "14_012_54VrCrWqaPU",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 11: Work, Energy, and Universal Gravitation | 8.01 Classical Mechanics, Fall",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 49.2,
+   "seconds": 2949,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "14_013_XFo08M8MGhg",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 12: Resistive Forces | 8.01 Classical Mechanics, Fall 1999 (Walter Lewin)",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 49.8,
+   "seconds": 2985,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "14_014_GqSt9aMgu7Q",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 13: Equation of Motion for Simple Harmonic Oscillators | 8.01 Classical Mech",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 51.5,
+   "seconds": 3088,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "14_015_CW353dqcbtA",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 14: Orbits and Escape Velocity | 8.01 Classical Mechanics, Fall 1999 (Walter",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 50.1,
+   "seconds": 3001,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "14_016_vXjjNRSELTw",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 15: Momentum and Its Conservation | 8.01 Classical Mechanics, Fall 1999 (Wal",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 52.5,
+   "seconds": 3149,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "14_017_ogiY6xt_TRM",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 16: Elastic and Inelastic Collisions | 8.01 Classical Mechanics, Fall 1999 (",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 48.9,
+   "seconds": 2929,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "14_018_3X63nXD6rsg",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 17: Momentum of Individual Objects, Rocket Equation | 8.01 Classical Mechani",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 48.6,
+   "seconds": 2916,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "14_019_v3FdoCOBvak",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 18: Review of Lectures 6 through 15 | 8.01 Classical Mechanics, Fall 1999 (W",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 49.8,
+   "seconds": 2988,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "14_020_kB5ikKusiM4",
+   "source": "MIT 8.01 \u2014 Physics (Walter Lewin)",
+   "title": "Lec 19: Rotating Rigid Bodies, Inertia, and Axis Theorems | 8.01 Classical Mecha",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 41.3,
+   "seconds": 2473,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_001_Yt3NwPhdk2Q",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Financial Markets with Robert Shiller by Yale University \u2014 Trailer",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 1.8,
+   "seconds": 108,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "15_002_H8N4srb4Ops",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Introduction to Financial Markets by Yale University #1",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 8.7,
+   "seconds": 519,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "15_003_2qW2Xj053oc",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Your Teaching Assistant, Arun! - Financial Markets by Yale University #2",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 1.3,
+   "seconds": 74,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "15_004_8AWpYpnLZ54",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Finance is a Technology, for Good or Evil  - Financial Markets by Yale Universit",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 3.7,
+   "seconds": 220,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "15_005_xRL0sWBiSTk",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "VaR and Stress Tests - Financial Markets by Yale University #4",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 8.8,
+   "seconds": 524,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "15_006_n1JlcB0g3aE",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "S&P 500 - Financial Markets by Yale University #5",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 13.1,
+   "seconds": 782,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_007_d8lg_lha9WQ",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Joe McNay Investment Story - Financial Markets by Yale University #6",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 2.0,
+   "seconds": 116,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "15_008_XmyZdcvpFgs",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Distribution and Outliers - Financial Markets by Yale University #7",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 10.0,
+   "seconds": 594,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "15_009_e504iNevv3A",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Covariance - Financial Markets by Yale University #8",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 11.3,
+   "seconds": 673,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "15_010_TVoY5cXooGY",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Insurance Fundamentals - Financial Markets by Yale University #9",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 10.6,
+   "seconds": 631,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_011_dwvwSnK3lXU",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Insurance Milestones - Financial Markets by Yale University #10",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 7.0,
+   "seconds": 417,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_012_3z4ttBatm2s",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Insurance is a Local Phenomenon - Financial Markets by Yale University #11",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 6.0,
+   "seconds": 360,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_013_GdJ2wwFzmZw",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Health Insurance - Financial Markets by Yale University #12",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 6.4,
+   "seconds": 380,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_014_FJ_jCXQtQ6U",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Disasters - Financial Markets by Yale University #13",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 8.9,
+   "seconds": 534,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "15_015_ZxsW9ZFLiEw",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Eggs in One Basket: Diversification of Risk - Financial Markets by Yale Universi",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 7.2,
+   "seconds": 428,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "15_016_vBx6nX72ykw",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Hedge Funds and Risks - Financial Markets by Yale University #15",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 13.1,
+   "seconds": 784,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "15_017_4JAMYGi0d9o",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Capital Asset Pricing Model (CAPM) - Financial Markets by Yale University #16",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 10.6,
+   "seconds": 631,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "15_018_xcwVnTA7FC0",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Beta - Financial Markets by Yale University #17",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 7.6,
+   "seconds": 456,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "15_019_JtQCoQKlC-U",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "CAPM and Diversification - Financial Markets by Yale University #18",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 8.0,
+   "seconds": 478,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "15_020_TCJ2pBWBpOE",
+   "source": "Yale ECON 252 \u2014 Financial Markets (Shiller)",
+   "title": "Short Sales - Financial Markets by Yale University #19",
+   "band": "HIGH",
+   "difficulty": 8,
+   "minutes": 7.3,
+   "seconds": 437,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "16_001_2P-yW7LQr08",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "1. Course Overview, Interval Scheduling",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 83.6,
+   "seconds": 5012,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "16_002_EzeYI7p9MjU",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "2. Divide & Conquer: Convex Hull, Median Finding",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 80.6,
+   "seconds": 4832,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "16_003_09vU-wVwW3U",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R1. Matrix Multiplication and the Master Theorem",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 53.8,
+   "seconds": 3223,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "16_004_iTMn0Kt18tg",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "3. Divide & Conquer: FFT",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 80.9,
+   "seconds": 4849,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "16_005_TOb1tuEZ2X4",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R2. 2-3 Trees and B-Trees",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 30.8,
+   "seconds": 1842,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "16_006_hmReJCupbNU",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "4. Divide & Conquer: van Emde Boas Trees",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 80.2,
+   "seconds": 4812,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "16_008_cNB2lADK3_s",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "6. Randomization: Matrix Multiply, Quicksort",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 81.9,
+   "seconds": 4909,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "16_009_QPk8MUtq5yA",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R4. Randomized Select and Randomized Quicksort",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 39.5,
+   "seconds": 2367,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "16_010_2g9OSRKJuzM",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "7. Randomization: Skip Lists",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 80.9,
+   "seconds": 4853,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "16_011_z0lJ2k0sl1g",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "8. Randomization: Universal & Perfect Hashing",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 81.8,
+   "seconds": 4908,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "16_012_krZI60lKPek",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R5. Dynamic Programming",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 52.0,
+   "seconds": 3120,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "16_013_xVka6z1hu-I",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "9. Augmentation: Range Trees",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 84.6,
+   "seconds": 5071,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "16_014_Tw1k46ywN6E",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "10. Dynamic Programming: Advanced DP",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 80.1,
+   "seconds": 4805,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "16_015_NzgFUwOaoIw",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "11. Dynamic Programming: All-Pairs Shortest Paths",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 81.8,
+   "seconds": 4906,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "16_016_tKwnms5iRBU",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "12. Greedy Algorithms: Minimum Spanning Tree",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 82.2,
+   "seconds": 4927,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "16_017_-QcPo_DWJk4",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R6. Greedy Algorithms",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 22.4,
+   "seconds": 1341,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "16_018_VYZGlgzr_As",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "13. Incremental Improvement: Max Flow, Min Cut",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 83.0,
+   "seconds": 4975,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "16_019_8C_T4iTzPCU",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "14. Incremental Improvement: Matching",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 82.5,
+   "seconds": 4949,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "16_020_0CdxkgAjsDA",
+   "source": "MIT 6.046J \u2014 Design and Analysis of Algorithms",
+   "title": "R7. Network Flow and Matching",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 51.2,
+   "seconds": 3069,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "17_001_7UJ4CFRGd-U",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "An Interview with Gilbert Strang on Teaching Linear Algebra",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 7.6,
+   "seconds": 451,
+   "long": false,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "17_002_J7DzL2_Na80",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "1. The Geometry of Linear Equations",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 39.8,
+   "seconds": 2386,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "17_003_QVKj3LADCnA",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "2. Elimination with Matrices.",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 47.7,
+   "seconds": 2859,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "17_004_FX4C-JpTFgY",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "3. Multiplication and Inverse Matrices",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 46.8,
+   "seconds": 2806,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "17_005_MsIvs_6vC38",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "4. Factorization into A = LU",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 48.1,
+   "seconds": 2882,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 1
+  },
+  {
+   "id": "17_006_JibVXBElKL0",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "5. Transposes, Permutations, Spaces R^n",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 47.7,
+   "seconds": 2859,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_007_8o5Cmfpeo6g",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "6. Column Space and Nullspace",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 46.0,
+   "seconds": 2758,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "17_008_VqP2tREMvt0",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "7. Solving Ax = 0: Pivot Variables, Special Solutions",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 43.3,
+   "seconds": 2597,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "17_009_9Q1q7s1jTzU",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "8. Solving Ax = b: Row Reduced Form R",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 47.3,
+   "seconds": 2837,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_010_yjBerM5jWsc",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "9. Independence, Basis, and Dimension",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 50.2,
+   "seconds": 3011,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 4
+  },
+  {
+   "id": "17_011_nHlE7EgJFds",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "10. The Four Fundamental Subspaces",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 49.3,
+   "seconds": 2957,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_012_2IdtqGM6KWU",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "11. Matrix Spaces; Rank 1; Small World Graphs",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 45.9,
+   "seconds": 2753,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_013_6-wh6yvk6uc",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "12. Graphs, Networks, Incidence Matrices",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 48.0,
+   "seconds": 2874,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_015_YzZUIYRCE38",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "14. Orthogonal Vectors and Subspaces",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 49.8,
+   "seconds": 2985,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_016_Y_Ac6KiQ1t0",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "15. Projections onto Subspaces",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 48.8,
+   "seconds": 2928,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "17_017_osh80YCg_GM",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "16. Projection Matrices and Least Squares",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 48.1,
+   "seconds": 2882,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 3
+  },
+  {
+   "id": "17_018_0MtwqhIwdrI",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "17. Orthogonal Matrices and Gram-Schmidt",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 49.2,
+   "seconds": 2947,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 0
+  },
+  {
+   "id": "17_019_srxexLishgY",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "18. Properties of Determinants",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 49.2,
+   "seconds": 2949,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "train",
+   "faithful": "not in report",
+   "fold": 2
+  },
+  {
+   "id": "17_020_23LLB9mNJvc",
+   "source": "MIT 18.06 \u2014 Linear Algebra (Gilbert Strang)",
+   "title": "19. Determinant Formulas and Cofactors",
+   "band": "HIGH",
+   "difficulty": 9,
+   "minutes": 53.3,
+   "seconds": 3194,
+   "long": true,
+   "label_null": 0.0,
+   "clean": "test",
+   "faithful": "not in report",
+   "fold": 4
   }
  ],
  "splits": {
   "clean_train": {
-   "lectures": 192,
-   "seconds": 283936,
-   "long": 70,
+   "lectures": 250,
+   "seconds": 430067,
+   "long": 111,
    "by_band": {
+    "HIGH": 96,
     "MEDIUM": 88,
-    "LOW": 66,
-    "HIGH": 38
+    "LOW": 66
    },
    "minutes_by_band": {
-    "HIGH": 50.9,
+    "HIGH": 49.3,
     "LOW": 10.6,
     "MEDIUM": 10.0
    }
   },
   "clean_test": {
-   "lectures": 47,
-   "seconds": 68835,
-   "long": 16,
+   "lectures": 62,
+   "seconds": 106871,
+   "long": 26,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 16,
-    "HIGH": 9
+    "LOW": 16
    },
    "minutes_by_band": {
-    "HIGH": 50.6,
+    "HIGH": 50.2,
     "LOW": 10.9,
     "MEDIUM": 9.9
    }
@@ -3564,153 +4584,153 @@
  },
  "cv_folds": {
   "0": {
-   "lectures": 48,
-   "seconds": 66506,
-   "long": 16,
+   "lectures": 63,
+   "seconds": 105522,
+   "long": 28,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 16,
-    "HIGH": 10
+    "LOW": 17
    },
    "minutes_by_band": {
-    "HIGH": 50.3,
-    "LOW": 10.7,
-    "MEDIUM": 9.4
+    "HIGH": 46.2,
+    "LOW": 11.3,
+    "MEDIUM": 46.8
    }
   },
   "1": {
-   "lectures": 48,
-   "seconds": 68093,
-   "long": 16,
+   "lectures": 62,
+   "seconds": 111661,
+   "long": 30,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 17,
-    "HIGH": 9
+    "LOW": 16
    },
    "minutes_by_band": {
-    "HIGH": 52.9,
-    "LOW": 10.8,
-    "MEDIUM": 10.0
+    "HIGH": 50.4,
+    "LOW": 10.6,
+    "MEDIUM": 11.8
    }
   },
   "2": {
-   "lectures": 48,
-   "seconds": 65714,
-   "long": 16,
+   "lectures": 63,
+   "seconds": 106630,
+   "long": 27,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 16,
-    "HIGH": 10
+    "LOW": 17
    },
    "minutes_by_band": {
-    "HIGH": 51.1,
-    "LOW": 8.0,
-    "MEDIUM": 9.8
+    "HIGH": 49.0,
+    "LOW": 8.1,
+    "MEDIUM": 10.3
    }
   },
   "3": {
-   "lectures": 47,
-   "seconds": 67078,
-   "long": 15,
+   "lectures": 62,
+   "seconds": 110820,
+   "long": 27,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 16,
-    "HIGH": 9
+    "LOW": 16
    },
    "minutes_by_band": {
-    "HIGH": 52.0,
-    "LOW": 8.5,
-    "MEDIUM": 10.2
+    "HIGH": 50.1,
+    "LOW": 10.6,
+    "MEDIUM": 10.0
    }
   },
   "4": {
-   "lectures": 48,
-   "seconds": 85380,
-   "long": 23,
+   "lectures": 62,
+   "seconds": 102305,
+   "long": 25,
    "by_band": {
+    "HIGH": 24,
     "MEDIUM": 22,
-    "LOW": 17,
-    "HIGH": 9
+    "LOW": 16
    },
    "minutes_by_band": {
-    "HIGH": 49.9,
-    "LOW": 11.6,
-    "MEDIUM": 48.1
+    "HIGH": 50.0,
+    "LOW": 11.0,
+    "MEDIUM": 8.6
    }
   }
  },
  "label_stats": {
   "multimodal_label": {
-   "nulls": 16601,
+   "nulls": 1098,
    "mean": 0.0,
-   "sd": 0.603,
-   "p05": -0.856,
-   "p95": 1.035
+   "sd": 0.6,
+   "p05": -0.831,
+   "p95": 1.019
   },
   "gpt2_perplexity_z": {
-   "nulls": 16601,
+   "nulls": 1098,
    "mean": -0.0,
    "sd": 1.0,
-   "p05": -1.261,
-   "p95": 1.763
+   "p05": -1.243,
+   "p95": 1.765
   },
   "visual_complexity_z": {
    "nulls": 385,
    "mean": 0.0,
-   "sd": 0.681,
-   "p05": -1.095,
-   "p95": 1.03
+   "sd": 0.67,
+   "p05": -1.035,
+   "p95": 0.991
   }
  },
- "label_component_corr": -0.008,
+ "label_component_corr": -0.007,
  "raw_by_band": {
   "gpt2_perplexity": {
-   "HIGH": 30.9294,
+   "HIGH": 33.2385,
    "LOW": 31.1255,
-   "MEDIUM": 29.0317
+   "MEDIUM": 29.0758
   },
   "entropy": {
-   "HIGH": 6.4642,
+   "HIGH": 6.7927,
    "LOW": 5.674,
    "MEDIUM": 5.5785
   },
   "nlp_windowed": {
-   "HIGH": 6.4284,
+   "HIGH": 6.1341,
    "LOW": 9.4437,
-   "MEDIUM": 7.0794
+   "MEDIUM": 7.0734
   },
   "mPFC_activation": {
-   "HIGH": -0.0102,
+   "HIGH": -0.0074,
    "LOW": -0.0142,
    "MEDIUM": -0.0083
   },
   "dlPFC_activation": {
-   "HIGH": -0.0029,
+   "HIGH": 0.0001,
    "LOW": -0.0145,
    "MEDIUM": -0.0052
   },
   "broca_activation": {
-   "HIGH": -0.0044,
+   "HIGH": -0.0026,
    "LOW": -0.0074,
    "MEDIUM": -0.007
   },
   "stg_activation": {
-   "HIGH": 0.0467,
+   "HIGH": 0.0473,
    "LOW": 0.0109,
    "MEDIUM": 0.0266
   },
   "dmn_activation": {
-   "HIGH": -0.0069,
+   "HIGH": -0.0053,
    "LOW": -0.0117,
    "MEDIUM": -0.0064
   },
   "insula_activation": {
-   "HIGH": -0.0081,
+   "HIGH": -0.0043,
    "LOW": -0.0228,
    "MEDIUM": -0.0105
   },
   "global_activation": {
-   "HIGH": -0.0007,
+   "HIGH": 0.0006,
    "LOW": -0.0058,
    "MEDIUM": -0.0031
   }
@@ -3759,23 +4779,23 @@
    0
   ],
   "HIGH": [
+   5,
+   11,
+   6,
+   0,
    1,
    0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2,
-   2,
-   13,
-   17,
+   1,
+   4,
+   4,
+   35,
+   28,
    4,
    0,
    0,
    0,
    0,
-   1,
+   14,
    7,
    0
   ]

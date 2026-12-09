@@ -39,7 +39,9 @@ def main():
     rep["source_files"] = files
 
     man = pd.read_csv(SRC / "enriched_manifest.csv").drop_duplicates("lecture_id")
-    full = pd.read_csv(SRC / "cognitive_load_dataset_full.csv").drop_duplicates()
+    full = pd.read_csv(SRC / "cognitive_load_dataset_full.csv", usecols=["lecture_id"])
+    if (SRC / "cognitive_load_dataset_extra.csv").exists():  # lectures added by tribe_inference.py
+        full = pd.concat([full, pd.read_csv(SRC / "cognitive_load_dataset_extra.csv", usecols=["lecture_id"])])
     clean_split = pd.read_csv(ROOT / "splits" / "clean.csv")
     faith = pd.read_csv(ROOT / "splits" / "faithful.csv")
     anal = pd.read_csv(BUILD / "clean_whole" / "analytical.csv",
@@ -67,10 +69,11 @@ def main():
     rows = rows.join(man.set_index("lecture_id")[["source_name", "difficulty", "title"]], how="left")
     rows = rows.join(clean_split.set_index("lecture_id")[["train_copies", "test_copies"]])
     rows["clean_split"] = np.select([rows.train_copies > 0, rows.test_copies > 0], ["train", "test"], "excluded")
-    f = faith.set_index("lecture_id")
+    f = faith.set_index("lecture_id").reindex(rows.index)  # lectures added later are not in the report split
     rows["faithful_split"] = [
+        "not in report" if pd.isna(f.train_copies[i]) else
         "both" if f.train_copies[i] and f.test_copies[i] else
-        (f"train x{f.train_copies[i]}" if f.train_copies[i] else ("test" if f.test_copies[i] else "unused"))
+        (f"train x{int(f.train_copies[i])}" if f.train_copies[i] else ("test" if f.test_copies[i] else "unused"))
         for i in rows.index]
     # CV fold membership, repeat 0 (as in pipeline/cv_eval.py)
     cv = rows[rows.clean_split != "excluded"]
