@@ -27,6 +27,7 @@ Usage:
 import argparse
 import gc
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -124,7 +125,11 @@ def main():
     orig = demo.get_audio_and_text_events
     demo.get_audio_and_text_events = lambda events, audio_only=False: orig(events, audio_only=True)
     t0 = time.time()
-    model = TribeModel.from_pretrained("facebook/tribev2", cache_folder=Path("./cache"))
+    # TRIBE caches ~650 MB of Wav2Vec-BERT embeddings per lecture here. Keep it out of the Kaggle
+    # output dir (20 GB cap; the first full run died with "No space left on device") and clear it
+    # after every lecture.
+    cache = Path("/tmp/tribe_cache")
+    model = TribeModel.from_pretrained("facebook/tribev2", cache_folder=cache)
     print(f"model loaded in {time.time() - t0:.0f}s, cuda={torch.cuda.is_available()}", flush=True)
 
     rois = dict(np.load(roi_file()))
@@ -154,6 +159,8 @@ def main():
             preds = preds.astype(np.float32)
             secs = time.time() - t1
             torch.cuda.empty_cache(); gc.collect()
+            for sub in cache.glob("*"):  # per-lecture embedding cache; never reused
+                shutil.rmtree(sub, ignore_errors=True)
         except Exception as e:  # keep going; log the failure
             print(f"[{i + 1}/{len(todo)}] {lid} FAILED: {e}", flush=True)
             pd.DataFrame([{"lecture_id": lid, "video_s": None, "compute_s": None, "error": str(e)[:200]}]).to_csv(

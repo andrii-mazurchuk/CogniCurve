@@ -1,13 +1,17 @@
 """
-Build the Kaggle launcher notebook for a pipeline script: kaggle/<name>/<name>.ipynb.
+Build a Kaggle launcher notebook that runs one or more pipeline scripts: kaggle/<first>/<first>.ipynb.
 
 Kaggle runs started from the web UI (the only ones that get a GPU promptly and receive the
-HF_TOKEN secret) execute the kernel as a notebook. Running the script inside the notebook's own
-process breaks: the kernel has numpy loaded before pip replaces it. So the notebook only writes
-the script to disk (cell 1) and runs it as a fresh process (cell 2).
+HF_TOKEN secret) execute the kernel as a notebook. Running a script inside the notebook's own
+process breaks (numpy is already loaded when pip replaces it), so the notebook writes each script
+to disk and runs it as a fresh process, in order. HF_TOKEN is exported from Kaggle Secrets so the
+child processes inherit it.
+
+If compute_*_scores / compute_gpt2_perplexity scripts are included, ./output is seeded with the
+existing score files (cognicurve-data source/) so those scripts only compute missing lectures.
 
 Usage:
-    python scripts/kaggle_notebook.py tribe_inference
+    python scripts/kaggle_notebook.py tribe_inference compute_nlp_scores compute_gpt2_perplexity
     uvx --with six kaggle kernels push -p kaggle/tribe_inference --no-run   # then Save & Run All in the UI
 """
 import json
@@ -15,24 +19,28 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-name = sys.argv[1]
-src = (ROOT / "pipeline" / f"{name}.py").read_text(encoding="utf-8")
-target = f"/kaggle/working/{name}.py"
-cells = [
-    {"cell_type": "markdown", "id": "about", "metadata": {},
-     "source": [f"Launcher for `pipeline/{name}.py`: cell 1 writes the script, cell 2 runs it as a fresh process."]},
-    {"cell_type": "code", "id": "write", "execution_count": None, "metadata": {}, "outputs": [],
-     "source": [f"%%writefile {target}\n"] + src.splitlines(keepends=True)},
-    {"cell_type": "code", "id": "run", "execution_count": None, "metadata": {}, "outputs": [],
-     "source": [f"!python -u {target}"]},
-]
+names = sys.argv[1:]
+cell = lambda cid, src: {"cell_type": "code", "id": cid, "execution_count": None, "metadata": {}, "outputs": [],
+                         "source": src if isinstance(src, list) else [src]}
+cells = [{"cell_type": "markdown", "id": "about", "metadata": {},
+          "source": [f"Launcher: runs {', '.join(f'`pipeline/{n}.py`' for n in names)} in order, each as a fresh process."]},
+         cell("token", "import os\nfrom kaggle_secrets import UserSecretsClient\n"
+                       "os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')  # inherited by !python")]
+if any(n.startswith("compute_") for n in names):
+    cells.append(cell("seed", "!mkdir -p /kaggle/working/output && for f in nlp_scores gpt2_scores; do "
+                              "cp \"$(find /kaggle/input -path \"*source/$f.csv\" | head -1)\" /kaggle/working/output/; done; "
+                              "pip install -q textstat python-dotenv"))
+for n in names:
+    src = (ROOT / "pipeline" / f"{n}.py").read_text(encoding="utf-8")
+    cells.append(cell(f"write_{n}", [f"%%writefile /kaggle/working/{n}.py\n"] + src.splitlines(keepends=True)))
+    cells.append(cell(f"run_{n}", f"!cd /kaggle/working && python -u {n}.py"))
 nb = {"cells": cells, "nbformat": 4, "nbformat_minor": 5,
       "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                    "language_info": {"name": "python"}}}
-out = ROOT / "kaggle" / name / f"{name}.ipynb"
+out = ROOT / "kaggle" / names[0] / f"{names[0]}.ipynb"
 out.write_text(json.dumps(nb), encoding="utf-8")
 meta_path = out.parent / "kernel-metadata.json"
 meta = json.loads(meta_path.read_text())
 meta.update(code_file=out.name, kernel_type="notebook")
 meta_path.write_text(json.dumps(meta, indent=2))
-print("wrote", out)
+print("wrote", out, "| cells:", [c["id"] for c in cells])
