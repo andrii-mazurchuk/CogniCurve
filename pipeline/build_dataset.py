@@ -3,10 +3,11 @@
 # dependencies = ["pandas", "numpy"]
 # ///
 """
-build_dataset.py — Python port of the Dataiku DSS flow (docs/dataiku_pipeline.md).
+build_dataset.py — Python port of the Dataiku DSS flow (archive/course-2026/docs/dataiku_pipeline.md).
 
 Inputs (data/source/):
-    cognitive_load_dataset_full.csv  TRIBE ROI activations per second (pipeline.ipynb)
+    cognitive_load_dataset_full.csv  TRIBE ROI activations per second (archive/course-2026/pipeline.ipynb)
+    cognitive_load_dataset_extra.csv lectures added later by pipeline/tribe_inference.py (clean mode only)
     nlp_scores.csv / visual_scores.csv / gpt2_scores.csv
 
 Modes:

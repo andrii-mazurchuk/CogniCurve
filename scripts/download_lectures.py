@@ -20,9 +20,9 @@ FLOW PER VIDEO
   4. Queue MP4 for HF upload; commit every UPLOAD_BATCH_SIZE videos.
   5. At end: flush remaining files, push enriched_manifest.csv to HF.
 
-NOTE: Whisper transcription and NLP scoring run on Colab GPU inside
-pipeline.ipynb. This script collects MP4s only. TSVs and NLP columns
-in enriched_manifest.csv are filled when pipeline.ipynb runs.
+NOTE: This script collects MP4s only. Whisper transcripts (TSVs) were made by the original
+notebook (archive/course-2026/pipeline.ipynb; not ported yet), TRIBE activations by
+pipeline/tribe_inference.py, and text scores by pipeline/compute_*.py.
 
 RESUME SAFETY
 -------------

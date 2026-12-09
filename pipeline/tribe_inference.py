@@ -4,7 +4,7 @@
 # ///
 """
 tribe_inference.py — TRIBE v2 brain-activation inference for lectures that have none yet.
-Port of pipeline/pipeline.ipynb (cells 10-17), headless, GPU (Kaggle T4 / Colab).
+Port of archive/course-2026/pipeline.ipynb (cells 10-17), headless, GPU (Kaggle T4 / Colab).
 
 Same settings as the original run, so new lectures are comparable:
   - AUDIO ONLY: ffmpeg -> 16 kHz mono WAV -> TribeModel.get_events_dataframe(audio_path=...),

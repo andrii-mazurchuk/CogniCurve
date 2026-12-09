@@ -154,8 +154,13 @@ uv run scripts/export_splits.py                    # every lecture's split and f
 - Band labels (LOW / MEDIUM / HIGH) are assigned per playlist, and long lectures come from five
   courses; splits are grouped by lecture, not by course, so the same lecturer can appear on both
   sides.
-- `docs/` is the course-era documentation, kept as written. Where it disagrees with this README,
-  the README is correct.
+- Whisper transcription still lives only in the original notebook
+  ([`archive/course-2026/pipeline.ipynb`](archive/course-2026/pipeline.ipynb)); transcripts for the
+  314 lectures exist, but rebuilding the dataset from new videos needs that step ported.
+  `predict.py` does not need transcripts.
+- [`archive/course-2026/`](archive/course-2026/) holds the course report, presentation and docs as
+  submitted. They contain the leaked results; where they disagree with this README, the README is
+  correct.
 
 ---
 
