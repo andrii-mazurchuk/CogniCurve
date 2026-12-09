@@ -1,214 +1,162 @@
-# CogniCurve — Per-Second Cognitive Load from Lecture Videos
+# CogniCurve
 
-Predicts how cognitively demanding each second of a lecture is, using Meta's
-[TRIBE v2](https://github.com/facebookresearch/vjepa2) brain encoding model — no brain scanner,
-no human subjects.
+Predicting the difficulty arc of a lecture from a brain-encoding model's response to its audio.
 
-The output is a **cognitive load arc**: a curve over lecture time showing when content peaks
-in difficulty and where it recovers.
+CogniCurve runs Meta's [TRIBE v2](https://huggingface.co/facebook/tribev2) on a lecture's audio
+to predict cortical activity second by second, and trains a model that maps that predicted brain
+response to a **difficulty arc**: a curve over lecture time showing where the material gets harder
+and where it eases off. No scanner and no participants: the "brain" is TRIBE's prediction.
 
-![Cognitive Load Arc — HIGH / MEDIUM / LOW lectures](images/plot_arc_predicted_vs_actual_comparison.png)
+This repository is the code-only rebuild of a university project (PJATK, Machine Learning, 2026)
+that originally ran its modelling in Dataiku DSS. The rebuild reproduces the original numbers
+exactly, documents what was wrong with them, and replaces them with an honest evaluation.
 
----
-
-## How It Works
-
-```
-YouTube playlists
-    → scripts/download_lectures.py         # download MP4s → HuggingFace
-    → pipeline/pipeline.ipynb              # Whisper transcription + TRIBE v2 (Colab GPU)
-    → pipeline/compute_nlp_scores.py       # Flesch-Kincaid grade per second
-    → pipeline/compute_gpt2_perplexity.py  # GPT-2 perplexity per second
-    → pipeline/compute_visual_complexity.py # visual entropy / edge density / optical flow
-    → Dataiku DSS                          # feature engineering + regression model
-    → cognitive load arc
-```
-
-TRIBE v2 processes each lecture video and outputs predicted cortical surface activations
-(`[T × 20484]` matrix, one row per second). Seven brain region averages (ROIs) are extracted:
-mPFC, dlPFC, Broca's area, STG, DMN, insula, and global mean. These, combined with NLP
-and visual complexity scores, serve as features for a Gradient Boosted Trees regression model
-trained to predict a per-second `multimodal_label` (composite of GPT-2 perplexity and visual
-complexity, within-lecture z-scored).
-
----
-
-## Prerequisites
-
-- Python ≥ 3.10 — scripts use [uv](https://github.com/astral-sh/uv) inline dependency
-  declarations (`# /// script` blocks) so no manual installs are needed per script
-- Google Colab (Pro recommended, T4 GPU) for `pipeline.ipynb`
-- [Dataiku DSS](https://www.dataiku.com/) for model training
-- HuggingFace account with a token that has **write** access to your target dataset repos
-
----
-
-## Setup
-
-```bash
-git clone https://github.com/AndriiMazurchuk/CogniCurve
-cd CogniCurve
-
-# Set your HuggingFace token (required by all pipeline scripts)
-export HF_TOKEN="hf_..."
-
-# Optional: override which HF repos are used (defaults shown)
-export HF_SOURCE_REPO="AndriiMazurchuk/PUM-clips"
-export HF_OUTPUT_REPO="AndriiMazurchuk/TribeV2-Lectures"
-```
-
----
-
-## Step 1 — Download Lectures
-
-Downloads lecture MP4s from YouTube playlists and uploads them directly to HuggingFace.
-Resume-safe: lectures already on HF are skipped entirely.
-
-```bash
-uv run scripts/download_lectures.py
-```
-
-Edit the `PLAYLISTS` list inside the script to point at your own YouTube playlists.
-Set `CLIPS_DIR` to a local scratch directory for temporary storage during upload.
-
-**Output:** MP4 files in `HF_SOURCE_REPO`, `enriched_manifest.csv` updated.
-
----
-
-## Step 2 — TRIBE v2 Inference + Whisper (Colab)
-
-Open `pipeline/pipeline.ipynb` in Google Colab with a T4 GPU runtime.
-
-The notebook:
-1. Downloads each MP4 from `HF_SOURCE_REPO`
-2. Runs Whisper (small model) → saves `.tsv` transcript per lecture back to HF
-3. Runs TRIBE v2 → `[T × 20484]` activation matrix per lecture, saved as `.npy`
-4. Averages activations within 7 ROIs → per-second rows
-5. Assembles `cognitive_load_dataset_full.csv` and uploads to `HF_OUTPUT_REPO`
-
-Resume-safe: lectures with an existing `.npy` on HF are skipped.
-
-**Output:** `.npy` files + `cognitive_load_dataset_full.csv` in `HF_OUTPUT_REPO`.
-
----
-
-## Step 3 — Compute Feature Scores
-
-These three scripts are independent and can run in any order or in parallel.
-Each reads from `HF_SOURCE_REPO` and writes results to `HF_OUTPUT_REPO`.
-Resume-safe: already-processed lectures are skipped.
-
-```bash
-# Flesch-Kincaid grade level — 60-second trailing window from Whisper TSVs
-uv run pipeline/compute_nlp_scores.py
-
-# GPT-2 cross-entropy perplexity — 60-second trailing window (CPU; ~12h for 238 lectures)
-uv run pipeline/compute_gpt2_perplexity.py
-
-# Visual complexity: entropy, Canny edge density, optical flow — one frame per second
-uv run pipeline/compute_visual_complexity.py
-```
-
-**Output:** `nlp_scores.csv`, `gpt2_scores.csv`, `visual_scores.csv` in `HF_OUTPUT_REPO`.
-
----
-
-## Step 4 — Dataiku
-
-Import `cognitive_load_dataset_full.csv` and the three score CSVs from HuggingFace into
-Dataiku DSS. The full recipe sequence, feature engineering steps, and training sessions are
-documented in [`docs/dataiku_pipeline.md`](docs/dataiku_pipeline.md).
-
----
-
-## HuggingFace Datasets
-
-| Dataset | Contents |
-|---|---|
-| [`AndriiMazurchuk/PUM-clips`](https://huggingface.co/datasets/AndriiMazurchuk/PUM-clips) | 324 lecture MP4s, Whisper TSV transcripts, `enriched_manifest.csv` |
-| [`AndriiMazurchuk/TribeV2-Lectures`](https://huggingface.co/datasets/AndriiMazurchuk/TribeV2-Lectures) | TRIBE v2 `.npy` activations, score CSVs, final dataset (238 lectures) |
+![Final model on held-out test lectures](results/figures/final_test_arcs.png)
+*Final model on held-out lectures. Black: actual arc. Dashed red: model. Grey: a baseline that
+only knows the position in the lecture. Each panel title shows the correlation of the model (r)
+and of the baseline (t).*
 
 ---
 
 ## Results
 
-**Final model:** Gradient Boosted Trees — Dataiku DSS SESSION5
-**Split:** 200 train lectures / 38 test lectures (lecture-level GroupShuffleSplit)
+**What is predicted.** The target is a proxy for language difficulty: GPT-2 perplexity of the
+last 60 seconds of transcript, z-scored within each lecture. The original project's label averaged
+this with a visual-complexity score; the brain features track the two halves in opposite
+directions, so the average cancels most of the signal (see [findings](#what-the-rebuild-found)).
 
-| Metric | Value |
-|---|---|
-| Test R² | 0.192 |
-| Test MAE | — |
-| Train lectures | 200 |
-| Test lectures | 38 |
+**How it is scored.** The claim is about the *shape* of the arc, not exact values, so the main
+metric is the Pearson r between the predicted and the actual arc of each held-out lecture, both
+smoothed with a 5-minute moving average, summarised as the median over lectures. Every number
+is compared with a time-only baseline, because position in the lecture alone already predicts part
+of the arc.
 
-**Top SHAP features:**
+### Final model, held-out test set (62 lectures, 26 of them 30 min or longer)
 
-| Feature | Importance | Interpretation |
-|---|---|---|
-| `insula_activation_z` | 16% | Salience and cognitive effort |
-| `broca_activation_z` | 13% | Language processing, complex syntax |
-| `dlPFC_activation_z` | 12% | Working memory, executive function |
-| `mPFC_z` | 12% | Higher-order reasoning |
-| `second_normalized` | 12% | Temporal accumulation of load |
-| `dmn_activation_z` | 11% | Default mode suppression under load |
+| Model | Long lectures: median arc r | Time-only | Beats time-only, per lecture | All lectures: median arc r | Per-second R² |
+|---|---|---|---|---|---|
+| **Final:** GPT-2 target, 20 PCs of 148 brain parcels | **0.237** | 0.140 | **65%** | 0.273 | 0.001 |
+| Report-style: combined label, report's 9 features | 0.171 | 0.155 | 65% | 0.263 | 0.029 |
 
-![SHAP Feature Importances](images/plot_13_shap_gbt.png)
+Repeated cross-validation over all 312 lectures (5 folds × 3 repeats) gives the same picture:
+0.255 ± 0.006 on long lectures for the final configuration against 0.137 for time-only
+([`results/cv_summary.json`](results/cv_summary.json)).
 
-Full results and interpretation: [`docs/PROJECT_RESULTS.md`](docs/PROJECT_RESULTS.md)
+**Reading it honestly.** The model recovers part of the timing of a lecture's harder and easier
+stretches, clearly better than chance (about 0.05) and better than position alone on two thirds of
+long lectures. It does not recover the size of the swings, and per-second values carry essentially
+no information (R² ≈ 0). Doubling the number of long lectures (82 → 137) did not raise the ceiling,
+so the limit is the inputs (TRIBE run on audio only, a proxy label), not the amount of data.
 
----
+### The original report, reproduced and corrected
 
-## Repository Structure
+| | Gradient boosting | Random forest | Ridge |
+|---|---|---|---|
+| Reported (Dataiku SESSION5) | 0.192 | 0.285 | 0.004 |
+| Faithful replica (this repo, same rows) | 0.193 | 0.293 | 0.004 |
+| Same test set without the leaked lecture | −0.183 | −0.093 | −0.009 |
+| Clean split, de-duplicated | −0.113 | −0.057 | 0.001 |
+
+Per-second R² on the test set. The reported scores come entirely from one lecture that was in
+both the training and the test set; the report's showcase arc ("R² = 0.809") is that lecture.
+[`results/figures/dataiku_test_arcs.png`](results/figures/dataiku_test_arcs.png) shows the
+reported model's own predictions on every long test lecture.
+
+## What the rebuild found
+
+Matching the Python port row by row against the four Dataiku exports showed:
+
+- **Leakage.** Lecture `13_007` was in both train and test and made up 48% of the scored test
+  rows. On it the random forest scores R² 0.998; on the rest, below zero.
+- **Wrong split sizes.** 154 train / 37 test lectures, not the documented 200 / 38; two train
+  lectures were included twice.
+- **Duplicated rows.** Every source CSV contained ~27,800 exact duplicate rows, and Dataiku's left
+  joins multiplied them (one lecture grew to 48,512 rows).
+- **Expanding z-scores.** Dataiku normalised each second against the lecture *so far*, not the
+  whole lecture as documented, and in five lectures over a scrambled row order.
+- **Audio-only TRIBE.** The original notebook skipped TRIBE's video encoder, so all brain features
+  come from the audio track (the docs said video and audio).
+- **Unscored lectures.** 28 lectures had no text label because transcript words such as "None"
+  were parsed as missing values and crashed the scoring scripts.
+- **Stale data.** The public copy of the main dataset had 216 lectures; Dataiku used 241.
+
+All of it is reproducible: [`scripts/recover_faithful_split.py`](scripts/recover_faithful_split.py),
+[`scripts/verify_build.py`](scripts/verify_build.py), [`pipeline/train.py`](pipeline/train.py).
+The rebuild also processed the 73 lectures the original never ran through TRIBE, so the dataset
+now has **314 lectures** (120 of them HIGH-difficulty, long-form).
+
+## Pipeline
 
 ```
-pipeline/
-  pipeline.ipynb                   # TRIBE v2 inference — run on Colab
-  compute_nlp_scores.py            # Whisper TSVs → FK grade per second
-  compute_gpt2_perplexity.py       # Whisper TSVs → GPT-2 perplexity per second
-  compute_visual_complexity.py     # MP4s → visual complexity per second
-
-scripts/
-  download_lectures.py             # YouTube playlists → HuggingFace
-  upload_to_tribe_dataset.py       # push local artifacts to HF
-  html_to_pptx.py                  # screenshot presentation.html → presentation.pptx
-
-generators/
-  generate_plots.py                # reproduce all images/ from data/ CSVs
-  generate_html_presentation.py    # reproduce presentation.html from data/ CSVs
-  generate_docx.py                 # reproduce FINAL_REPORT_v7.docx from docs/
-  generate_arc_predicted.py        # reproduce arc comparison plots
-
-docs/
-  PROJECT_LIFECYCLE.md             # how the project evolved, all decisions
-  PROJECT_RESULTS.md               # final model results and SHAP analysis
-  TRIBE_v2_internals.md            # TRIBE v2 call chain, monkey-patch, ROI mapping
-  dataiku_pipeline.md              # full Dataiku recipe sequence
-  dataset_structure.md             # dataset schema and column definitions
-  DEPENDENCIES.md                  # Colab environment setup
-  FINAL_REPORT_DRAFT.md            # full written report (Markdown)
-
-images/                            # all generated plots (30 files)
-data/arc_high.json                 # best-arc lecture metadata
+YouTube playlists ─ scripts/download_lectures.py ─► MP4 + Whisper transcripts (HF, private)
+   │
+   ├─ pipeline/tribe_inference.py   TRIBE v2, audio only → activations [seconds × 20,484 vertices]
+   │     └─ 7 ROI means, 148 Destrieux parcels (pipeline/extract_features.py)
+   ├─ pipeline/compute_nlp_scores.py        readability, 60 s window
+   ├─ pipeline/compute_gpt2_perplexity.py   GPT-2 perplexity, 60 s window      ← target
+   └─ pipeline/compute_visual_complexity.py frame entropy, edges, optical flow
+   │
+   ├─ pipeline/build_dataset.py   joins, within-lecture z-scores, label; --mode faithful | clean
+   ├─ splits/clean.csv            lecture-level, band-stratified 80/20, one id per video
+   ├─ pipeline/train.py           faithful replica of the report's models
+   ├─ pipeline/experiments.py     feature / target / normalisation grid, arc metric
+   ├─ pipeline/cv_eval.py         repeated grouped CV, XGBoost + GRU
+   ├─ pipeline/final_model.py     final model → models/final/
+   └─ pipeline/predict.py         new video → arc.csv + arc.png
 ```
 
+## Use the model on a lecture
+
+```bash
+# with a GPU and tribev2 installed (see install() in pipeline/tribe_inference.py)
+uv run pipeline/predict.py lecture.mp4 --out arc/
+
+# or from TRIBE activations computed earlier (no GPU needed)
+uv run pipeline/predict.py --npy activations_raw/17_002_J7DzL2_Na80.npy --out arc/
+```
+
+TRIBE takes about 5 seconds of T4 GPU time per minute of audio. Free GPUs work: the
+`kaggle/` folder and [`scripts/kaggle_notebook.py`](scripts/kaggle_notebook.py) build a
+Kaggle notebook that runs any pipeline script.
+
+## Reproduce
+
+Requirements: Python ≥ 3.10 and [uv](https://github.com/astral-sh/uv). Every script declares its
+own dependencies, so `uv run <script>` is enough.
+
+```bash
+uv run scripts/fetch_data.py                       # source CSVs + Dataiku exports from Hugging Face
+uv run pipeline/build_dataset.py --mode faithful   # the Dataiku flow, quirks included
+uv run scripts/verify_build.py                     # diff against the Dataiku exports
+uv run pipeline/train.py --datasets faithful       # reproduce 0.192 / 0.285 / 0.004
+uv run pipeline/build_dataset.py --mode clean
+uv run pipeline/build_dataset.py --mode clean --z whole
+uv run pipeline/final_model.py                     # final model and test-set metrics
+uv run scripts/export_splits.py                    # every lecture's split and fold, for inspection
+```
+
+`pipeline/cv_eval.py` and `pipeline/experiments.py` also run locally but are faster on a GPU.
+[`notebooks/inspect_splits.ipynb`](notebooks/inspect_splits.ipynb) walks through the splits.
+
+## Data and licences
+
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **TRIBE v2** weights are licensed [CC BY-NC 4.0](https://huggingface.co/facebook/tribev2):
+  running it, and the activations it produces, are for non-commercial use.
+- **Lecture videos** come from public YouTube playlists ([`playlists.yaml`](playlists.yaml)) and
+  are not redistributed. Derived data (activations, scores, features) is on Hugging Face:
+  [`AndriiMazurchuk/TribeV2-Lectures`](https://huggingface.co/datasets/AndriiMazurchuk/TribeV2-Lectures).
+
+## Limitations
+
+- The target is a **proxy**: GPT-2 surprisal of the transcript, not measured cognitive load, and
+  TRIBE's output is a model's prediction of brain activity, not a recording.
+- Band labels (LOW / MEDIUM / HIGH) are assigned per playlist, and long lectures come from five
+  courses; splits are grouped by lecture, not by course, so the same lecturer can appear on both
+  sides.
+- `docs/` is the course-era documentation, kept as written. Where it disagrees with this README,
+  the README is correct.
+
 ---
 
-## Documentation Index
-
-| Document | Description |
-|---|---|
-| [`docs/PROJECT_LIFECYCLE.md`](docs/PROJECT_LIFECYCLE.md) | Full project history — what was tried, what failed, why |
-| [`docs/PROJECT_RESULTS.md`](docs/PROJECT_RESULTS.md) | Results, SHAP analysis, arc interpretation |
-| [`docs/TRIBE_v2_internals.md`](docs/TRIBE_v2_internals.md) | TRIBE v2 internals, monkey-patch fix, ROI mapping |
-| [`docs/dataiku_pipeline.md`](docs/dataiku_pipeline.md) | Dataiku recipe sequence and feature engineering |
-| [`docs/dataset_structure.md`](docs/dataset_structure.md) | Column-level schema for all CSVs |
-| [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) | Colab environment, package versions, known issues |
-| [`docs/FINAL_REPORT_DRAFT.md`](docs/FINAL_REPORT_DRAFT.md) | Full written report with all charts |
-| [`docs/PRESENTATION_SCRIPT.md`](docs/PRESENTATION_SCRIPT.md) | Presentation script (English) |
-| [`docs/PRESENTATION_SCRIPT_PL.md`](docs/PRESENTATION_SCRIPT_PL.md) | Skrypt prezentacji (Polish) |
-
----
-
-*PJATK — Machine Learning (PUM), Semester 6, 2026*
-*Andrii Mazurchuk · Hubert Żukowski*
+*Originally a PJATK Machine Learning (PUM) course project, 2026. Rebuilt as code in December 2026.*
