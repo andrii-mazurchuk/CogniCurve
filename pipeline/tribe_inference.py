@@ -77,9 +77,15 @@ def roi_file():
 
 
 def parcel_matrix(np):
-    from nilearn.datasets import fetch_atlas_surf_destrieux
-    atlas = fetch_atlas_surf_destrieux()
-    names = [n.decode() if isinstance(n, bytes) else n for n in atlas["labels"]]
+    # Prefer the bundled copy (cognicurve-data source/destrieux_fsaverage5.npz): nilearn downloads
+    # the atlas from nitrc.org, which refused connections from Kaggle on 2026-12-09.
+    bundled = next(Path("/kaggle/input").rglob("destrieux_fsaverage5.npz"), None) if ON_KAGGLE else None
+    if bundled:
+        atlas = dict(np.load(bundled, allow_pickle=False))
+    else:
+        from nilearn.datasets import fetch_atlas_surf_destrieux
+        atlas = fetch_atlas_surf_destrieux()
+    names = [n.decode() if isinstance(n, bytes) else str(n) for n in atlas["labels"]]
     cols, labels = [], []
     for hemi, lab in [("L", atlas["map_left"]), ("R", atlas["map_right"])]:
         offset = 0 if hemi == "L" else len(atlas["map_left"])

@@ -29,6 +29,7 @@ Resume: lectures already present in gpt2_scores.csv are skipped.
 GPU note: runs on CPU by default. Set DEVICE = 'cuda' for Colab GPU — ~10x faster.
 """
 
+import os
 import sys
 import math
 import tempfile
@@ -81,7 +82,9 @@ def perplexity(text: str, tokenizer, model) -> float:
 
 
 def load_tsv(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path, sep='\t', header=0)
+    # keep_default_na=False: transcript words like "None" / "null" are text, not NaN
+    # (they crashed ' '.join and left 28 lectures unscored in the original run)
+    df = pd.read_csv(path, sep='\t', header=0, keep_default_na=False)
     df.columns = [c.lower().strip() for c in df.columns]
     df['start_s'] = df['start'].astype(float)
     return df

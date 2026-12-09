@@ -69,7 +69,9 @@ def fetch_manifest(tmp_dir: str) -> pd.DataFrame:
 
 
 def load_tsv(tsv_path: str) -> pd.DataFrame:
-    df = pd.read_csv(tsv_path, sep='\t', header=0)
+    # keep_default_na=False: transcript words like "None" / "null" are text, not NaN
+    # (they crashed ' '.join and left 28 lectures unscored in the original run)
+    df = pd.read_csv(tsv_path, sep='\t', header=0, keep_default_na=False)
     df.columns = [c.lower().strip() for c in df.columns]
     df['start_s'] = df['start'].astype(float)
     return df
