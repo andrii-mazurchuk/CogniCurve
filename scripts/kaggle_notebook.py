@@ -24,8 +24,10 @@ cell = lambda cid, src: {"cell_type": "code", "id": cid, "execution_count": None
                          "source": src if isinstance(src, list) else [src]}
 cells = [{"cell_type": "markdown", "id": "about", "metadata": {},
           "source": [f"Launcher: runs {', '.join(f'`pipeline/{n}.py`' for n in names)} in order, each as a fresh process."]},
-         cell("token", "import os\nfrom kaggle_secrets import UserSecretsClient\n"
-                       "os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')  # inherited by !python")]
+         cell("token", "import os\ntry:  # optional: only kernels with the HF_TOKEN secret attached need it\n"
+                       "    from kaggle_secrets import UserSecretsClient\n"
+                       "    os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')  # inherited by !python\n"
+                       "except Exception as e:\n    print('no HF_TOKEN secret:', type(e).__name__)")]
 if any(n.startswith("compute_") for n in names):
     cells.append(cell("seed", "!mkdir -p /kaggle/working/output && for f in nlp_scores gpt2_scores; do "
                               "cp \"$(find /kaggle/input -path \"*source/$f.csv\" | head -1)\" /kaggle/working/output/; done; "
