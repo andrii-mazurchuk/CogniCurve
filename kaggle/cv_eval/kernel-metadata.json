@@ -1,13 +1,17 @@
 {
   "id": "andriimazurchuk/cognicurve-cv-eval",
   "title": "cognicurve-cv-eval",
-  "code_file": "cv_eval.py",
+  "code_file": "cv_eval.ipynb",
   "language": "python",
-  "kernel_type": "script",
+  "kernel_type": "notebook",
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": true,
-  "dataset_sources": ["andriimazurchuk/cognicurve-data"],
+  "dataset_sources": [
+    "andriimazurchuk/cognicurve-data"
+  ],
   "competition_sources": [],
-  "kernel_sources": ["andriimazurchuk/cognicurve-extract-features"]
+  "kernel_sources": [
+    "andriimazurchuk/cognicurve-extract-features"
+  ]
 }
