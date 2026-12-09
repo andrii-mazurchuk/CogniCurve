@@ -131,12 +131,15 @@ def main():
     orig = demo.get_audio_and_text_events
     demo.get_audio_and_text_events = lambda events, audio_only=False: orig(events, audio_only=True)
     t0 = time.time()
-    # TRIBE caches ~650 MB of Wav2Vec-BERT embeddings per lecture here. Keep it out of the Kaggle
-    # output dir (20 GB cap; the first full run died with "No space left on device") and clear it
-    # after every lecture.
-    cache = Path("/tmp/tribe_cache")
-    model = TribeModel.from_pretrained("facebook/tribev2", cache_folder=cache)
+    # TRIBE caches ~650 MB of Wav2Vec-BERT embeddings per lecture in its cache folder. A shared
+    # folder filled Kaggle's 20 GB output disk (run v14); deleting inside it broke the extractor,
+    # which creates its subfolders once at load (run v17). So each lecture gets a fresh model with
+    # its own cache folder, deleted afterwards (~9 s load per lecture).
+    load = lambda c: TribeModel.from_pretrained("facebook/tribev2", cache_folder=c)
+    warm = load(Path("/tmp/tribe_cache/warmup"))  # check the model loads before the loop
     print(f"model loaded in {time.time() - t0:.0f}s, cuda={torch.cuda.is_available()}", flush=True)
+    del warm
+    shutil.rmtree("/tmp/tribe_cache", ignore_errors=True)
 
     rois = dict(np.load(roi_file()))
     A, parcel_names = parcel_matrix(np)
@@ -157,6 +160,8 @@ def main():
                            check=True, capture_output=True)
             os.remove(mp4)
             t1 = time.time()
+            cache = Path(f"/tmp/tribe_cache/{lid}")
+            model = load(cache)
             with torch.no_grad():
                 ev = model.get_events_dataframe(audio_path=Path(wav))
                 preds, _ = model.predict(events=ev)
@@ -164,11 +169,14 @@ def main():
             preds = preds.cpu().numpy() if hasattr(preds, "cpu") else np.asarray(preds)
             preds = preds.astype(np.float32)
             secs = time.time() - t1
+            del model
             torch.cuda.empty_cache(); gc.collect()
-            for sub in cache.glob("*"):  # per-lecture embedding cache; never reused
-                shutil.rmtree(sub, ignore_errors=True)
+            shutil.rmtree(cache, ignore_errors=True)
         except Exception as e:  # keep going; log the failure
             print(f"[{i + 1}/{len(todo)}] {lid} FAILED: {e}", flush=True)
+            model = None  # free the failed lecture's model before the next one loads
+            torch.cuda.empty_cache(); gc.collect()
+            shutil.rmtree(f"/tmp/tribe_cache/{lid}", ignore_errors=True)
             pd.DataFrame([{"lecture_id": lid, "video_s": None, "compute_s": None, "error": str(e)[:200]}]).to_csv(
                 OUT / "tribe_log.csv", mode="a", header=not (OUT / "tribe_log.csv").exists(), index=False)
             fails_in_a_row += 1
