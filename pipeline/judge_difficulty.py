@@ -179,5 +179,16 @@ def main():
     print(df.groupby(["judge", "dimension"]).score.describe()[["count", "mean", "std"]].round(2))
 
 
+def require_internet(host="huggingface.co"):
+    """Fail in seconds, not after minutes of download retries, when the run has no internet."""
+    import socket
+    try:
+        socket.create_connection((host, 443), timeout=5).close()
+    except OSError as e:
+        raise SystemExit(f"No internet ({e}). The judge models download from {host}: "
+                         "in the Kaggle editor turn Settings -> Internet on, then Save & Run All.")
+
+
 if __name__ == "__main__":
+    require_internet()
     main()
