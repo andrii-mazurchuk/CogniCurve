@@ -1,0 +1,15 @@
+{
+  "id": "andriimazurchuk/cognicurve-judge-difficulty",
+  "title": "cognicurve-judge-difficulty",
+  "code_file": "judge_difficulty.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "andriimazurchuk/cognicurve-transcripts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
