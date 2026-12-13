@@ -33,6 +33,7 @@ ON_KAGGLE = Path("/kaggle/input").exists()
 ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path.cwd()
 OUT = Path("/kaggle/working/results") if ON_KAGGLE else ROOT / "results"
 PILOT_DEFAULT = 10  # Kaggle runs take no arguments
+JUDGES_DEFAULT = ["geval", "prometheus"]
 
 RUBRICS = {
     "novelty": ("How much new material does this minute introduce?",
@@ -134,13 +135,14 @@ def run_geval(rows, batch=16):
     return out
 
 
-def run_prometheus(rows, batch=8):
+def run_prometheus(rows, batch=4):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     name = "prometheus-eval/prometheus-7b-v2.0"
     tok = AutoTokenizer.from_pretrained(name, padding_side="left")
     tok.pad_token = tok.pad_token or tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16, device_map="auto").eval()
+    # balanced over both T4s: leaves room on GPU 0 for generation (pilot OOM'd with "auto")
+    model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16, device_map="balanced").eval()
     out, jobs = [], [(r, d) for r in rows for d in RUBRICS]
     for i in range(0, len(jobs), batch):
         chunk = jobs[i:i + batch]
@@ -161,22 +163,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", type=int, default=PILOT_DEFAULT)
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--judges", nargs="+", default=["geval", "prometheus"])
+    ap.add_argument("--judges", nargs="+", default=JUDGES_DEFAULT)
     args, _ = ap.parse_known_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if len(args.judges) > 1:  # one fresh process per judge: no GPU memory carried between models
+        import subprocess, sys
+        for j in args.judges:
+            cmd = [sys.executable, __file__, "--judges", j] + (["--all"] if args.all else ["--pilot", str(args.pilot)])
+            subprocess.run(cmd, check=True)
+        return
+    j = args.judges[0]
     lectures = load_lectures(None if args.all else args.pilot)
     rows = list(items(lectures))
-    print(f"{len(lectures)} lectures, {len(rows)} minutes, judges {args.judges}", flush=True)
-    timing, scores = {"lectures": [l["lecture_id"] for l in lectures], "minutes": len(rows)}, []
-    for j in args.judges:
-        t0 = time.time()
-        scores += run_geval(rows) if j == "geval" else run_prometheus(rows)
-        timing[f"{j}_seconds"] = round(time.time() - t0)
-        print(f"{j}: {timing[f'{j}_seconds']} s for {len(rows) * len(RUBRICS)} judgements", flush=True)
-        pd.DataFrame(scores).to_csv(OUT / "judge_scores.csv", index=False)
-    (OUT / "judge_timing.json").write_text(json.dumps(timing, indent=1))
+    print(f"{len(lectures)} lectures, {len(rows)} minutes, judge {j}", flush=True)
+    t0 = time.time()
+    scores = run_geval(rows) if j == "geval" else run_prometheus(rows)
+    secs = round(time.time() - t0)
+    print(f"{j}: {secs} s for {len(rows) * len(RUBRICS)} judgements", flush=True)
     df = pd.DataFrame(scores)
-    print(df.groupby(["judge", "dimension"]).score.describe()[["count", "mean", "std"]].round(2))
+    df.to_csv(OUT / f"judge_scores_{j}.csv", index=False)
+    (OUT / f"judge_timing_{j}.json").write_text(json.dumps(
+        {"lectures": [l["lecture_id"] for l in lectures], "minutes": len(rows), "seconds": secs}, indent=1))
+    print(df.groupby("dimension").score.describe()[["count", "mean", "std"]].round(2))
 
 
 def require_internet(host="huggingface.co"):
