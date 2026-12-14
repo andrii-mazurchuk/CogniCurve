@@ -1,0 +1,532 @@
+{
+  "setup": {
+    "lectures": 312,
+    "minutes": 8956,
+    "smooth_min": 5,
+    "min_len_min": 10,
+    "long_min": 30,
+    "cv": "5 folds x 3 repeats, band-stratified"
+  },
+  "agreement": {
+    "gpt2": {
+      "brain_index": {
+        "r": 0.027,
+        "r_partial_wpm": -0.072,
+        "median_lecture_r": 0.032,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": -0.017,
+        "r_partial_wpm": -0.015,
+        "median_lecture_r": -0.026,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": -0.223,
+        "r_partial_wpm": null,
+        "median_lecture_r": -0.2,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": -0.01,
+        "r_partial_wpm": 0.009,
+        "median_lecture_r": -0.008,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": 0.105,
+        "r_partial_wpm": 0.121,
+        "median_lecture_r": 0.097,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.878,
+        "r_partial_wpm": 0.874,
+        "median_lecture_r": 0.908,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": 0.032,
+        "r_partial_wpm": 0.069,
+        "median_lecture_r": 0.023,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": 0.025,
+        "r_partial_wpm": 0.054,
+        "median_lecture_r": 0.044,
+        "n_minutes": 8936
+      }
+    },
+    "visual": {
+      "brain_index": {
+        "r": -0.029,
+        "r_partial_wpm": 0.005,
+        "median_lecture_r": -0.028,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": -0.042,
+        "r_partial_wpm": -0.043,
+        "median_lecture_r": -0.042,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": 0.082,
+        "r_partial_wpm": null,
+        "median_lecture_r": 0.056,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": -0.01,
+        "r_partial_wpm": 0.009,
+        "median_lecture_r": -0.008,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": 0.025,
+        "r_partial_wpm": 0.021,
+        "median_lecture_r": 0.004,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.424,
+        "r_partial_wpm": 0.446,
+        "median_lecture_r": 0.439,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": -0.001,
+        "r_partial_wpm": -0.014,
+        "median_lecture_r": -0.017,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": -0.003,
+        "r_partial_wpm": -0.013,
+        "median_lecture_r": -0.023,
+        "n_minutes": 8936
+      }
+    },
+    "fk": {
+      "brain_index": {
+        "r": -0.006,
+        "r_partial_wpm": 0.018,
+        "median_lecture_r": -0.031,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": -0.002,
+        "r_partial_wpm": -0.003,
+        "median_lecture_r": -0.004,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": 0.054,
+        "r_partial_wpm": null,
+        "median_lecture_r": 0.073,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": 0.105,
+        "r_partial_wpm": 0.121,
+        "median_lecture_r": 0.097,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": 0.025,
+        "r_partial_wpm": 0.021,
+        "median_lecture_r": 0.004,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.106,
+        "r_partial_wpm": 0.117,
+        "median_lecture_r": 0.083,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": 0.084,
+        "r_partial_wpm": 0.077,
+        "median_lecture_r": 0.109,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": 0.084,
+        "r_partial_wpm": 0.078,
+        "median_lecture_r": 0.11,
+        "n_minutes": 8936
+      }
+    },
+    "label": {
+      "brain_index": {
+        "r": 0.018,
+        "r_partial_wpm": -0.056,
+        "median_lecture_r": 0.007,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": -0.037,
+        "r_partial_wpm": -0.035,
+        "median_lecture_r": -0.076,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": -0.168,
+        "r_partial_wpm": null,
+        "median_lecture_r": -0.188,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": 0.878,
+        "r_partial_wpm": 0.874,
+        "median_lecture_r": 0.908,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": 0.424,
+        "r_partial_wpm": 0.446,
+        "median_lecture_r": 0.439,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": 0.106,
+        "r_partial_wpm": 0.117,
+        "median_lecture_r": 0.083,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": 0.023,
+        "r_partial_wpm": 0.05,
+        "median_lecture_r": 0.015,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": 0.02,
+        "r_partial_wpm": 0.041,
+        "median_lecture_r": 0.009,
+        "n_minutes": 8936
+      }
+    },
+    "judge": {
+      "brain_index": {
+        "r": -0.21,
+        "r_partial_wpm": -0.163,
+        "median_lecture_r": -0.231,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": 0.153,
+        "r_partial_wpm": 0.153,
+        "median_lecture_r": 0.215,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": 0.155,
+        "r_partial_wpm": null,
+        "median_lecture_r": 0.201,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": 0.032,
+        "r_partial_wpm": 0.069,
+        "median_lecture_r": 0.023,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": -0.001,
+        "r_partial_wpm": -0.014,
+        "median_lecture_r": -0.017,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": 0.084,
+        "r_partial_wpm": 0.077,
+        "median_lecture_r": 0.109,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.023,
+        "r_partial_wpm": 0.05,
+        "median_lecture_r": 0.015,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": 0.835,
+        "r_partial_wpm": 0.832,
+        "median_lecture_r": 0.856,
+        "n_minutes": 8936
+      }
+    },
+    "judge_novelty": {
+      "brain_index": {
+        "r": -0.183,
+        "r_partial_wpm": -0.146,
+        "median_lecture_r": -0.228,
+        "n_minutes": 8936
+      },
+      "heatmap_dt": {
+        "r": 0.138,
+        "r_partial_wpm": 0.138,
+        "median_lecture_r": 0.179,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": 0.122,
+        "r_partial_wpm": null,
+        "median_lecture_r": 0.158,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": 0.025,
+        "r_partial_wpm": 0.054,
+        "median_lecture_r": 0.044,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": -0.003,
+        "r_partial_wpm": -0.013,
+        "median_lecture_r": -0.023,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": 0.084,
+        "r_partial_wpm": 0.078,
+        "median_lecture_r": 0.11,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.02,
+        "r_partial_wpm": 0.041,
+        "median_lecture_r": 0.009,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": 0.835,
+        "r_partial_wpm": 0.832,
+        "median_lecture_r": 0.856,
+        "n_minutes": 8936
+      }
+    },
+    "brain_index": {
+      "heatmap_dt": {
+        "r": -0.012,
+        "r_partial_wpm": -0.008,
+        "median_lecture_r": -0.052,
+        "n_minutes": 6574
+      },
+      "wpm": {
+        "r": -0.41,
+        "r_partial_wpm": null,
+        "median_lecture_r": -0.43,
+        "n_minutes": 8936
+      },
+      "gpt2": {
+        "r": 0.027,
+        "r_partial_wpm": -0.072,
+        "median_lecture_r": 0.032,
+        "n_minutes": 8936
+      },
+      "visual": {
+        "r": -0.029,
+        "r_partial_wpm": 0.005,
+        "median_lecture_r": -0.028,
+        "n_minutes": 8936
+      },
+      "fk": {
+        "r": -0.006,
+        "r_partial_wpm": 0.018,
+        "median_lecture_r": -0.031,
+        "n_minutes": 8936
+      },
+      "label": {
+        "r": 0.018,
+        "r_partial_wpm": -0.056,
+        "median_lecture_r": 0.007,
+        "n_minutes": 8936
+      },
+      "judge": {
+        "r": -0.21,
+        "r_partial_wpm": -0.163,
+        "median_lecture_r": -0.231,
+        "n_minutes": 8936
+      },
+      "judge_novelty": {
+        "r": -0.183,
+        "r_partial_wpm": -0.146,
+        "median_lecture_r": -0.228,
+        "n_minutes": 8936
+      }
+    }
+  },
+  "predictability": {
+    "gpt2": {
+      "time": {
+        "median_r": 0.147,
+        "long_median_r": 0.096,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.305,
+        "long_median_r": 0.295,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.209,
+        "long_median_r": 0.201,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.538
+      },
+      "brain+words": {
+        "median_r": 0.31,
+        "long_median_r": 0.303,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.57
+      }
+    },
+    "visual": {
+      "time": {
+        "median_r": 0.118,
+        "long_median_r": 0.105,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.106,
+        "long_median_r": 0.106,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.148,
+        "long_median_r": 0.112,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.507
+      },
+      "brain+words": {
+        "median_r": 0.119,
+        "long_median_r": 0.119,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.498
+      }
+    },
+    "fk": {
+      "time": {
+        "median_r": 0.192,
+        "long_median_r": 0.344,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.19,
+        "long_median_r": 0.35,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.334,
+        "long_median_r": 0.413,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.688
+      },
+      "brain+words": {
+        "median_r": 0.331,
+        "long_median_r": 0.379,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.706
+      }
+    },
+    "label": {
+      "time": {
+        "median_r": 0.069,
+        "long_median_r": 0.047,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.186,
+        "long_median_r": 0.184,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.111,
+        "long_median_r": 0.096,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.543
+      },
+      "brain+words": {
+        "median_r": 0.252,
+        "long_median_r": 0.24,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.552
+      }
+    },
+    "judge": {
+      "time": {
+        "median_r": 0.346,
+        "long_median_r": 0.228,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.389,
+        "long_median_r": 0.316,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.427,
+        "long_median_r": 0.368,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.561
+      },
+      "brain+words": {
+        "median_r": 0.434,
+        "long_median_r": 0.369,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.548
+      }
+    },
+    "judge_novelty": {
+      "time": {
+        "median_r": 0.235,
+        "long_median_r": 0.167,
+        "n": 221,
+        "n_long": 137
+      },
+      "words": {
+        "median_r": 0.314,
+        "long_median_r": 0.21,
+        "n": 221,
+        "n_long": 137
+      },
+      "brain": {
+        "median_r": 0.351,
+        "long_median_r": 0.309,
+        "n": 221,
+        "n_long": 137,
+        "beats_time": 0.615
+      },
+      "brain+words": {
+        "median_r": 0.383,
+        "long_median_r": 0.304,
+        "n": 221,
+        "n_long": 137,
+        "beats_words": 0.579
+      }
+    }
+  }
+}
