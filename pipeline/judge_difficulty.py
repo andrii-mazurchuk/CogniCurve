@@ -131,6 +131,10 @@ def run_geval(rows, batch=16):
         for (r, d), probs in zip(chunk, p):
             out.append({"lecture_id": r[0], "minute": r[1], "judge": "geval", "dimension": d,
                         "score": float((probs * torch.arange(1, 6)).sum())})
+        if (i // batch) % 250 == 249:  # checkpoint: a timeout or crash keeps what is done
+            import pandas as pd
+            pd.DataFrame(out).to_csv(OUT / "judge_scores_geval.partial.csv", index=False)
+            print(f"  {len(out):,} / {len(jobs):,} judgements", flush=True)
     del model; torch.cuda.empty_cache()
     return out
 
