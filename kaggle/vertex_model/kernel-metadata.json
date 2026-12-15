@@ -1,0 +1,17 @@
+{
+  "id": "andriimazurchuk/cognicurve-vertex-model",
+  "title": "cognicurve-vertex-model",
+  "code_file": "vertex_model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "andriimazurchuk/cognicurve-minutes"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "andriimazurchuk/cognicurve-vertex-bins"
+  ]
+}
