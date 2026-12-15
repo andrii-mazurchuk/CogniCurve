@@ -48,6 +48,19 @@ long lectures. It does not recover the size of the swings, and per-second values
 no information (R² ≈ 0). Doubling the number of long lectures (82 → 137) did not raise the ceiling,
 so the limit is the inputs (TRIBE run on audio only, a proxy label), not the amount of data.
 
+**Correction (phase 2, December 2026): the GPT-2 signal is mostly speech rate.** Phase 1 never
+compared against a baseline that knows how fast the lecturer speaks. In the same kind of CV at
+minute resolution, words per minute plus position predicts the GPT-2 arc better than the brain
+features do (median arc r 0.305 vs 0.209), and adding the brain to speech rate barely changes it
+(0.310). TRIBE ran on audio only and its output largely encodes speech rate, and GPT-2 surprisal
+falls when speech is fast (r −0.22). So the result above shows that the brain features carry
+speech rate, not that they carry language difficulty. GPT-2 surprisal also does not track where
+viewers replay the video (r ≈ 0). Phase 2 therefore moves to a different target, an open LLM
+judge's per-minute difficulty rating. Replays follow it (r +0.15, the same with speech rate
+removed), and the brain predicts it better than speech rate alone does (0.427 vs 0.389).
+Details: [`pipeline/target_validity.py`](pipeline/target_validity.py),
+[`results/target_validity.json`](results/target_validity.json).
+
 ### The original report, reproduced and corrected
 
 | | Gradient boosting | Random forest | Ridge |
@@ -150,7 +163,8 @@ uv run scripts/export_splits.py                    # every lecture's split and f
 ## Limitations
 
 - The target is a **proxy**: GPT-2 surprisal of the transcript, not measured cognitive load, and
-  TRIBE's output is a model's prediction of brain activity, not a recording.
+  TRIBE's output is a model's prediction of brain activity, not a recording. Its brain signal is
+  largely speech rate (see the correction under Results).
 - Band labels (LOW / MEDIUM / HIGH) are assigned per playlist, and long lectures come from five
   courses; splits are grouped by lecture, not by course, so the same lecturer can appear on both
   sides.
