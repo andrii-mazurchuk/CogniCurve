@@ -17,8 +17,14 @@ Protocol and folds are identical to target_validity.py (lectures >= 10 min, Stra
 5 x 3 by band), so numbers compare directly with A4 (parcel PCs + XGBoost: 0.427 all / 0.368 long;
 words only 0.389 / 0.316). Baselines time and words (XGBoost) are recomputed on the same folds.
 
+--set final     (default; Checkpoint B option A) CV of time, words, xgb:vtx200 and gru:vtx200 (the
+                network above on 200 vertex PCs instead of raw vertices). Pre-registered rule: the
+                vtx200 candidate with the higher CV long-lecture median is retrained on the clean
+                train split and scored ONCE on the frozen clean test split (test_lectures.csv), with
+                time and words baselines. Saves models/final_v2/{pca.npz, model.json|gru.pt,
+                config.json}, results/final_v2_metrics.json, results/final_v2_test_arcs.json.
 --set vertex    the networks above (first B2 run: none beat words/min)
---set controls  (default) separates "vertices don't help" from "this network doesn't work":
+--set controls  separates "vertices don't help" from "this network doesn't work":
                 xgb:parcel20       XGBoost on 20 PCs of Destrieux parcel means (anchor, ~A4)
                 xgb:vtx200(+words) XGBoost on 200 PCs of all vertices
                 gru:parcel20(+words) the same network on the 20 parcel PCs
@@ -48,6 +54,7 @@ TARGET, MIN_LEN, LONG_MIN, SMOOTH_MIN, PER_MIN = "judge", 10, 30, 5, 6
 EPOCHS, BATCH, VAL_SHARE = 60, 16, 0.15
 CONFIGS = {"vtx128": dict(k=128, words=False), "vtx128+words": dict(k=128, words=True),
            "vtx32+words": dict(k=32, words=True)}
+N_VTX_PC, FINAL_GRU = 200, dict(k=128, words=False)
 XGB = dict(n_estimators=300, learning_rate=0.05, max_depth=4, subsample=0.8, colsample_bytree=0.8,
            min_child_weight=20, tree_method="hist", random_state=0)
 
@@ -57,7 +64,8 @@ def find(name):
         return next(Path("/kaggle/input").rglob(name))
     return {"minutes.parquet": ROOT / "data" / "build" / "minutes.parquet",
             "index.csv": ROOT / "data" / "build" / "vertex_bins" / "index.csv",
-            "parcel_labels.npy": ROOT / "data" / "kaggle_minutes" / "parcel_labels.npy"}[name]
+            "parcel_labels.npy": ROOT / "data" / "kaggle_minutes" / "parcel_labels.npy",
+            "test_lectures.csv": ROOT / "data" / "kaggle_minutes" / "test_lectures.csv"}[name]
 
 
 def wz(d, c):
@@ -180,7 +188,7 @@ def fold_pca(X, train_ids, q, seed):
     mu = A.mean(0)
     _, _, V = torch.pca_lowrank(A - mu, q=q, center=False, niter=4)
     del A
-    return {l: (x.float() - mu) @ V for l, x in X.items()}
+    return {l: (x.float() - mu) @ V for l, x in X.items()}, mu, V
 
 
 def minute_frame(Z, prefix):
@@ -192,20 +200,75 @@ def minute_frame(Z, prefix):
     return pd.concat(rows)
 
 
+def freeze_and_test(d, lec, X, cv, out_dir):
+    """Pre-registered: the candidate with the higher CV long-lecture median wins; it is retrained on
+    the clean train split and scored ONCE on the frozen clean test split."""
+    pick = max(["xgb:vtx200", "gru:vtx200"], key=lambda m: cv[m]["long_median_r"])
+    test_ids = set(pd.read_csv(find("test_lectures.csv")).lecture_id)
+    lid = lec.index.to_numpy()
+    tr_ids, te_ids = lid[~np.isin(lid, list(test_ids))], lid[np.isin(lid, list(test_ids))]
+    Z, mu, V = fold_pca(X, tr_ids, N_VTX_PC, 0)
+    vc = [f"v{i}" for i in range(N_VTX_PC)]
+    df = d.merge(minute_frame(Z, "v"), on=["lecture_id", "minute"], how="left")
+    trm, te = df.lecture_id.isin(tr_ids), df[df.lecture_id.isin(te_ids)]
+    preds = {n: XGBRegressor(**XGB).fit(df.loc[trm, fs], df.loc[trm, TARGET]).predict(te[fs])
+             for n, fs in [("time", ["pos"]), ("words", ["pos", "wpm"])]}
+    model_dir = (Path("/kaggle/working") if ON_KAGGLE else ROOT) / "models" / "final_v2"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    if pick == "xgb:vtx200":
+        m = XGBRegressor(**XGB).fit(df.loc[trm, vc], df.loc[trm, TARGET])
+        preds[pick] = m.predict(te[vc])
+        m.save_model(model_dir / "model.json")
+    else:
+        t = lecture_tensors(d, Z, False)
+        net, _ = fit_net({l: t[l] for l in tr_ids}, FINAL_GRU, seed=0)
+        with torch.no_grad():
+            p = {l: predict_minutes(net, t[l]).cpu().numpy() for l in te_ids}
+        preds[pick] = np.concatenate([p[l] for l in te.lecture_id.unique()])  # te is sorted like t
+        torch.save(net.state_dict(), model_dir / "gru.pt")
+    np.savez_compressed(model_dir / "pca.npz", mu=mu.cpu().numpy(), V=V.cpu().numpy())
+    (model_dir / "config.json").write_text(json.dumps({
+        "model": pick, "target": "G-Eval judge overall difficulty per minute, z within lecture",
+        "bin_s": 10, "trim_s": 3, "bins_per_minute": PER_MIN, "vertex_z": "whole lecture", "n_pc": N_VTX_PC,
+        "gru": FINAL_GRU if pick.startswith("gru") else None, "xgb": XGB if pick.startswith("xgb") else None,
+        "smooth_min": SMOOTH_MIN, "trained_on": sorted(map(str, tr_ids))}, indent=1))
+
+    long_ids = set(lec.index[lec.n >= LONG_MIN])
+    r = pd.DataFrame({n: arc_r(te.lecture_id, te[TARGET], p) for n, p in preds.items()})
+    out = {"pick": pick, "rule": "higher CV long-lecture median arc r of xgb:vtx200 vs gru:vtx200",
+           "cv_long": {m: cv[m]["long_median_r"] for m in ("xgb:vtx200", "gru:vtx200")}}
+    for part, ids in [("all", r.index), ("long", [i for i in r.index if i in long_ids])]:
+        q = r.loc[ids]
+        out[part] = {"lectures": len(q), **{f"median_r_{n}": round(q[n].median(), 3) for n in q},
+                     "beats_time": round((q[pick] > q.time).mean(), 3), "beats_words": round((q[pick] > q.words).mean(), 3)}
+    (out_dir / "final_v2_metrics.json").write_text(json.dumps(out, indent=2))
+    arcs = []
+    for l, g in te.assign(**{f"p_{n}": p for n, p in preds.items()}).groupby("lecture_id", sort=False):
+        sm = lambda s: s.rolling(SMOOTH_MIN, center=True, min_periods=1).mean().round(4).tolist()
+        arcs.append({"lecture_id": l, "band": g.band.iloc[0], "minutes": g.minute.tolist(), "actual": sm(g[TARGET]),
+                     "predicted": sm(g[f"p_{pick}"]), "words_only": sm(g.p_words), "time_only": sm(g.p_time),
+                     "r": round(r.loc[l, pick], 3), "r_words": round(r.loc[l, "words"], 3)})
+    (out_dir / "final_v2_test_arcs.json").write_text(json.dumps(arcs))
+    print("FINAL", json.dumps(out, indent=1), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--set", choices=["controls", "vertex"], default="controls")
+    ap.add_argument("--set", choices=["final", "controls", "vertex"], default="final")
     args = ap.parse_args()
     out_dir = Path("/kaggle/working/results") if ON_KAGGLE else ROOT / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     reps, folds = (1, 2) if args.quick else (3, 5)
     d, lec, X = load(args.quick)
-    controls = args.set == "controls"
+    controls, final = args.set == "controls", args.set == "final"
     if controls:
         P = parcel_means(X)
         nets = {"gru:parcel20": dict(k=128, words=False), "gru:parcel20+words": dict(k=128, words=True)}
         models = ["time", "words", "xgb:parcel20", "xgb:vtx200", "xgb:vtx200+words"] + list(nets)
+    elif final:
+        nets = {"gru:vtx200": FINAL_GRU}
+        models = ["time", "words", "xgb:vtx200", "gru:vtx200"]
     else:
         T = {w: lecture_tensors(d, X, w) for w in (False, True)}
         nets, models = CONFIGS, ["time", "words"] + list(CONFIGS)
@@ -217,8 +280,13 @@ def main():
             trm, tem = d.lecture_id.isin(lid[tr_l]), d.lecture_id.isin(lid[te_l])
             xgb_sets = [("time", ["pos"]), ("words", ["pos", "wpm"])]
             df = d
-            if controls:
-                ZP, ZV = fold_pca(P, lid[tr_l], 20, rep * 10 + k), fold_pca(X, lid[tr_l], 200, rep * 10 + k)
+            if final:
+                ZV = fold_pca(X, lid[tr_l], N_VTX_PC, rep * 10 + k)[0]
+                df = d.merge(minute_frame(ZV, "v"), on=["lecture_id", "minute"], how="left")
+                xgb_sets.append(("xgb:vtx200", [f"v{i}" for i in range(N_VTX_PC)]))
+                T = {False: lecture_tensors(d, ZV, False)}
+            elif controls:
+                ZP, ZV = fold_pca(P, lid[tr_l], 20, rep * 10 + k)[0], fold_pca(X, lid[tr_l], 200, rep * 10 + k)[0]
                 df = d.merge(minute_frame(ZP, "p"), on=["lecture_id", "minute"], how="left")                       .merge(minute_frame(ZV, "v"), on=["lecture_id", "minute"], how="left")
                 pc, vc = [f"p{i}" for i in range(20)], [f"v{i}" for i in range(200)]
                 xgb_sets += [("xgb:parcel20", pc), ("xgb:vtx200", vc), ("xgb:vtx200+words", vc + ["wpm"])]
@@ -250,7 +318,7 @@ def main():
     for m in models[2:]:
         res[m]["beats_words"] = round((pr[m] > pr["words"]).mean(), 3)
         res[m]["beats_time"] = round((pr[m] > pr["time"]).mean(), 3)
-    name = "vertex_controls" if controls else "vertex_model"
+    name = {"final": "vertex_final_cv", "controls": "vertex_controls", "vertex": "vertex_model"}[args.set]
     summary = {"setup": {"target": TARGET, "set": args.set, "repeats": reps, "folds": folds, "lectures": len(lec),
                          "nets": nets, "epochs_used_mean": round(float(np.mean(epochs)), 1),
                          "reference_A4": {"brain_parcel_pcs_xgb": [0.427, 0.368], "words": [0.389, 0.316]}},
@@ -258,6 +326,8 @@ def main():
     (out_dir / f"{name}.json").write_text(json.dumps(summary, indent=2))
     pd.DataFrame(rows).to_csv(out_dir / f"{name}_per_lecture.csv", index=False)
     print(json.dumps(res, indent=1))
+    if final:
+        freeze_and_test(d, lec, X, res, out_dir)
 
 
 if __name__ == "__main__":
