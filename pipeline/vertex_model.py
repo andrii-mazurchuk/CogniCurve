@@ -17,10 +17,18 @@ Protocol and folds are identical to target_validity.py (lectures >= 10 min, Stra
 5 x 3 by band), so numbers compare directly with A4 (parcel PCs + XGBoost: 0.427 all / 0.368 long;
 words only 0.389 / 0.316). Baselines time and words (XGBoost) are recomputed on the same folds.
 
-Output: results/vertex_model.json, results/vertex_model_per_lecture.csv
+--set vertex    the networks above (first B2 run: none beat words/min)
+--set controls  (default) separates "vertices don't help" from "this network doesn't work":
+                xgb:parcel20       XGBoost on 20 PCs of Destrieux parcel means (anchor, ~A4)
+                xgb:vtx200(+words) XGBoost on 200 PCs of all vertices
+                gru:parcel20(+words) the same network on the 20 parcel PCs
+                All PCAs are fitted per fold on training lectures only. Parcel labels per vertex
+                come from data/kaggle_minutes/parcel_labels.npy (extract_features.parcel_matrix).
+
+Output: results/{vertex_model,vertex_controls}.json + _per_lecture.csv
 Usage:
     python pipeline/vertex_model.py --quick     # 1 repeat x 2 folds, 40 lectures
-    python pipeline/vertex_model.py             # full (Kaggle GPU)
+    python pipeline/vertex_model.py             # full controls run (Kaggle GPU)
 """
 import argparse
 import json
@@ -48,7 +56,8 @@ def find(name):
     if ON_KAGGLE:
         return next(Path("/kaggle/input").rglob(name))
     return {"minutes.parquet": ROOT / "data" / "build" / "minutes.parquet",
-            "index.csv": ROOT / "data" / "build" / "vertex_bins" / "index.csv"}[name]
+            "index.csv": ROOT / "data" / "build" / "vertex_bins" / "index.csv",
+            "parcel_labels.npy": ROOT / "data" / "kaggle_minutes" / "parcel_labels.npy"}[name]
 
 
 def wz(d, c):
@@ -80,9 +89,9 @@ def load(quick):
 
 
 class Net(nn.Module):
-    def __init__(self, k, words):
+    def __init__(self, k, words, d_in=20484):
         super().__init__()
-        self.drop, self.proj = nn.Dropout(0.2), nn.Linear(20484, k)
+        self.drop, self.proj = nn.Dropout(0.2), nn.Linear(d_in, k)
         self.gru = nn.GRU(k + 1 + words, 64, num_layers=2, batch_first=True, bidirectional=True, dropout=0.2)
         self.out = nn.Linear(128, 1)
 
@@ -122,7 +131,7 @@ def fit_net(tr, cfg, seed):
     ids = rng.permutation(list(tr))
     n_val = max(2, int(len(ids) * VAL_SHARE))
     val, fit = ids[:n_val], ids[n_val:]
-    net = Net(cfg["k"], cfg["words"]).to(DEV)
+    net = Net(cfg["k"], cfg["words"], next(iter(tr.values()))[0].shape[1]).to(DEV)
     opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-2)
     best, best_state, bad = np.inf, None, 0
     for ep in range(EPOCHS):
@@ -152,28 +161,75 @@ def arc_r(lids, y, p):
     return r
 
 
+def parcel_means(X):
+    """Destrieux parcel means of the (vertex-z) bins, then z per parcel within the lecture."""
+    lab = torch.tensor(np.load(find("parcel_labels.npy")).astype(np.int64), device=DEV)
+    keep, n_p = lab >= 0, int(lab.max()) + 1
+    cnt = torch.zeros(n_p, device=DEV).index_add_(0, lab[keep], torch.ones(int(keep.sum()), device=DEV))
+    P = {}
+    for l, x in X.items():
+        p = torch.zeros(len(x), n_p, device=DEV).index_add_(1, lab[keep], x[:, keep].float()) / cnt
+        P[l] = (p - p.mean(0)) / p.std(0).clamp_min(1e-6)
+    return P
+
+
+def fold_pca(X, train_ids, q, seed):
+    """PCA fitted on (about half of) the training lectures' bins only."""
+    g = torch.Generator(device="cpu").manual_seed(seed)
+    A = torch.cat([X[l][torch.rand(len(X[l]), generator=g) < .5].float() for l in train_ids])
+    mu = A.mean(0)
+    _, _, V = torch.pca_lowrank(A - mu, q=q, center=False, niter=4)
+    del A
+    return {l: (x.float() - mu) @ V for l, x in X.items()}
+
+
+def minute_frame(Z, prefix):
+    rows = []
+    for l, z in Z.items():
+        f = pd.DataFrame(z.cpu().numpy(), columns=[f"{prefix}{i}" for i in range(z.shape[1])])
+        f["minute"] = np.arange(len(f)) // PER_MIN
+        rows.append(f.groupby("minute").mean().reset_index().assign(lecture_id=l))
+    return pd.concat(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--set", choices=["controls", "vertex"], default="controls")
     args = ap.parse_args()
     out_dir = Path("/kaggle/working/results") if ON_KAGGLE else ROOT / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     reps, folds = (1, 2) if args.quick else (3, 5)
     d, lec, X = load(args.quick)
-    T = {w: lecture_tensors(d, X, w) for w in (False, True)}
-    models = ["time", "words"] + list(CONFIGS)
+    controls = args.set == "controls"
+    if controls:
+        P = parcel_means(X)
+        nets = {"gru:parcel20": dict(k=128, words=False), "gru:parcel20+words": dict(k=128, words=True)}
+        models = ["time", "words", "xgb:parcel20", "xgb:vtx200", "xgb:vtx200+words"] + list(nets)
+    else:
+        T = {w: lecture_tensors(d, X, w) for w in (False, True)}
+        nets, models = CONFIGS, ["time", "words"] + list(CONFIGS)
     r_by, epochs, t0 = {m: {} for m in models}, [], time.time()
     lid = lec.index.to_numpy()
     for rep in range(reps):
         for k, (tr_l, te_l) in enumerate(StratifiedGroupKFold(folds, shuffle=True, random_state=rep).split(
                 lid, lec.band, groups=lid)):
             trm, tem = d.lecture_id.isin(lid[tr_l]), d.lecture_id.isin(lid[te_l])
-            te = d[tem]
-            for name, fs in [("time", ["pos"]), ("words", ["pos", "wpm"])]:
-                p = XGBRegressor(**XGB).fit(d.loc[trm, fs], d.loc[trm, TARGET]).predict(te[fs])
+            xgb_sets = [("time", ["pos"]), ("words", ["pos", "wpm"])]
+            df = d
+            if controls:
+                ZP, ZV = fold_pca(P, lid[tr_l], 20, rep * 10 + k), fold_pca(X, lid[tr_l], 200, rep * 10 + k)
+                df = d.merge(minute_frame(ZP, "p"), on=["lecture_id", "minute"], how="left")                       .merge(minute_frame(ZV, "v"), on=["lecture_id", "minute"], how="left")
+                pc, vc = [f"p{i}" for i in range(20)], [f"v{i}" for i in range(200)]
+                xgb_sets += [("xgb:parcel20", pc), ("xgb:vtx200", vc), ("xgb:vtx200+words", vc + ["wpm"])]
+                T = {w: lecture_tensors(d, ZP, w) for w in (False, True)}
+                del ZV
+            te = df[tem]
+            for name, fs in xgb_sets:
+                p = XGBRegressor(**XGB).fit(df.loc[trm, fs], df.loc[trm, TARGET]).predict(te[fs])
                 for l, v in arc_r(te.lecture_id, te[TARGET], p).items():
                     r_by[name].setdefault(l, []).append(v)
-            for name, cfg in CONFIGS.items():
+            for name, cfg in nets.items():
                 t = T[cfg["words"]]
                 net, ep = fit_net({l: t[l] for l in lid[tr_l]}, cfg, seed=rep)
                 epochs.append(ep)
@@ -191,15 +247,16 @@ def main():
                   "n": len(r), "n_long": int(r.index.isin(long_ids).sum())}
         rows += [{"model": m, "lecture_id": l, "is_long": l in long_ids, "r_mean": v} for l, v in r.items()]
     pr = pd.DataFrame(rows).pivot(index="lecture_id", columns="model", values="r_mean")
-    for m in CONFIGS:
+    for m in models[2:]:
         res[m]["beats_words"] = round((pr[m] > pr["words"]).mean(), 3)
         res[m]["beats_time"] = round((pr[m] > pr["time"]).mean(), 3)
-    summary = {"setup": {"target": TARGET, "repeats": reps, "folds": folds, "lectures": len(lec),
-                         "configs": CONFIGS, "epochs_used_mean": round(float(np.mean(epochs)), 1),
+    name = "vertex_controls" if controls else "vertex_model"
+    summary = {"setup": {"target": TARGET, "set": args.set, "repeats": reps, "folds": folds, "lectures": len(lec),
+                         "nets": nets, "epochs_used_mean": round(float(np.mean(epochs)), 1),
                          "reference_A4": {"brain_parcel_pcs_xgb": [0.427, 0.368], "words": [0.389, 0.316]}},
                "results": res}
-    (out_dir / "vertex_model.json").write_text(json.dumps(summary, indent=2))
-    pd.DataFrame(rows).to_csv(out_dir / "vertex_model_per_lecture.csv", index=False)
+    (out_dir / f"{name}.json").write_text(json.dumps(summary, indent=2))
+    pd.DataFrame(rows).to_csv(out_dir / f"{name}_per_lecture.csv", index=False)
     print(json.dumps(res, indent=1))
 
 
