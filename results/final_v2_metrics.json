@@ -1,0 +1,24 @@
+{
+  "pick": "xgb:vtx200",
+  "rule": "higher CV long-lecture median arc r of xgb:vtx200 vs gru:vtx200",
+  "cv_long": {
+    "xgb:vtx200": 0.382,
+    "gru:vtx200": 0.335
+  },
+  "all": {
+    "lectures": 44,
+    "median_r_time": 0.244,
+    "median_r_words": 0.354,
+    "median_r_xgb:vtx200": 0.441,
+    "beats_time": 0.727,
+    "beats_words": 0.636
+  },
+  "long": {
+    "lectures": 26,
+    "median_r_time": 0.115,
+    "median_r_words": 0.263,
+    "median_r_xgb:vtx200": 0.394,
+    "beats_time": 0.846,
+    "beats_words": 0.769
+  }
+}

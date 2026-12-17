@@ -122,7 +122,35 @@ def plot_final():
     print("wrote", OUT / "final_test_arcs.png")
 
 
+def plot_final_v2():
+    """Phase-2 final model on the frozen test lectures (results/final_v2_test_arcs.json, minutes)."""
+    path = ROOT / "results" / "final_v2_test_arcs.json"
+    if not path.exists():
+        return
+    lec = sorted(json.loads(path.read_text()), key=lambda l: (-(len(l["minutes"])), l["lecture_id"]))
+    lec = [l for l in lec if len(l["minutes"]) >= 30] + [l for l in lec if len(l["minutes"]) < 30][:4]
+    cols, rows = 5, math.ceil(len(lec) / 5)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 3.4, rows * 2.3), squeeze=False)
+    for ax, l in zip(axes.flat, lec):
+        ax.plot(l["minutes"], l["words_only"], color="#9aa6af", lw=1, label="words/min only")
+        ax.plot(l["minutes"], l["actual"], color="#1b2228", lw=1.8, label="judge (actual)")
+        ax.plot(l["minutes"], l["predicted"], color="#c2573a", lw=1.8, ls="--", label="model")
+        ax.set_title(f"{l['lecture_id'][:6]} {l['band']} · r {l['r']:+.2f} (w {l['r_words']:+.2f})",
+                     fontsize=8, color=BAND.get(l["band"], "black"))
+        ax.tick_params(labelsize=6)
+    for ax in axes.flat[len(lec):]:
+        ax.axis("off")
+    axes.flat[0].legend(fontsize=6, loc="upper left")
+    fig.suptitle("Final model on frozen test lectures (long first) · target: LLM-judge difficulty · "
+                 "200 vertex PCs · 5-min smoothed · w = words/min-only r", fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.savefig(OUT / "final_v2_test_arcs.png", dpi=110)
+    plt.close(fig)
+    print("wrote", OUT / "final_v2_test_arcs.png")
+
+
 if __name__ == "__main__":
     main()
     plot_dataiku_test()
     plot_final()
+    plot_final_v2()

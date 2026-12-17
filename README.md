@@ -11,55 +11,77 @@ This repository is the code-only rebuild of a university project (PJATK, Machine
 that originally ran its modelling in Dataiku DSS. The rebuild reproduces the original numbers
 exactly, documents what was wrong with them, and replaces them with an honest evaluation.
 
-![Final model on held-out test lectures](results/figures/final_test_arcs.png)
-*Final model on held-out lectures. Black: actual arc. Dashed red: model. Grey: a baseline that
-only knows the position in the lecture. Each panel title shows the correlation of the model (r)
-and of the baseline (t).*
+![Final model on frozen test lectures](results/figures/final_v2_test_arcs.png)
+*Final model on frozen test lectures. Black: the judge's difficulty arc. Dashed red: the model,
+from TRIBE's predicted brain response only. Grey: a baseline that knows only speech rate and
+position. Each panel title shows the model's correlation (r) and the baseline's (w).*
 
 ---
 
 ## Results
 
-**What is predicted.** The target is a proxy for language difficulty: GPT-2 perplexity of the
-last 60 seconds of transcript, z-scored within each lecture. The original project's label averaged
-this with a visual-complexity score; the brain features track the two halves in opposite
-directions, so the average cancels most of the signal (see [findings](#what-the-rebuild-found)).
+**What is predicted.** How difficult each minute of a lecture is, as rated by an open LLM judge
+(Qwen2.5-7B-Instruct, G-Eval-style probability-weighted 1–5 scores) on four rubric dimensions:
+new material, abstraction, prerequisite load and density. The ratings are averaged and z-scored
+within each lecture. This target replaced GPT-2 surprisal in phase 2 because it was the only
+candidate that tracks real viewers: YouTube's "most replayed" curve rises on minutes the judge
+rates harder (within-lecture r +0.15, 95% CI 0.12–0.18), and no other target did.
 
-**How it is scored.** The claim is about the *shape* of the arc, not exact values, so the main
-metric is the Pearson r between the predicted and the actual arc of each held-out lecture, both
-smoothed with a 5-minute moving average, summarised as the median over lectures. Every number
-is compared with a time-only baseline, because position in the lecture alone already predicts part
-of the arc.
+**How it is scored.** The claim is about the *shape* of the arc, not exact values. Per held-out
+lecture, Pearson r between the predicted and actual arc, both smoothed with a 5-minute moving
+average; median over lectures. Two baselines: position in the lecture alone, and position plus
+**speech rate** (words per minute). TRIBE ran on audio only and its output encodes speech rate
+strongly, so a brain model only counts if it beats speech rate.
 
-### Final model, held-out test set (62 lectures, 26 of them 30 min or longer)
+### Final model, frozen test split (44 lectures of 10+ minutes, 26 of them 30+)
+
+| Model | Long lectures: median arc r | All lectures | Long: beats words/min | Long: beats position |
+|---|---|---|---|---|
+| **Final:** 200 PCs of all 20,484 vertices, XGBoost | **0.394** | **0.441** | **77%** | **85%** |
+| Position + words/min | 0.263 | 0.354 | | |
+| Position only | 0.115 | 0.244 | | |
+
+Repeated cross-validation over 221 lectures (5 folds × 3 repeats) gives 0.497 (all) / 0.382 (long)
+against 0.389 / 0.302 for speech rate and 0.347 / 0.237 for position
+([`results/vertex_final_cv.json`](results/vertex_final_cv.json)). The vertex PCA is randomised, and
+the same configuration scored 0.408 on long lectures in an earlier run, so treat ±0.03 as noise.
+The model was chosen by a rule fixed before the test split was scored: the higher CV long-lecture
+score of XGBoost and a GRU on the same inputs (0.382 vs 0.335)
+([`results/final_v2_metrics.json`](results/final_v2_metrics.json)).
+
+**Reading it honestly.** The brain response predicts the timing of harder and easier stretches
+clearly better than speech rate does, on about three in four long test lectures. It does not
+predict how large the swings are, as the flat dashed lines in the figure show. The target is one
+7B model's judgement; viewers follow it only weakly, and a second judge agreed with it at r 0.47
+on a 10-lecture pilot. Vertices are z-scored over the whole lecture, so the model needs the full
+recording.
+
+### How phase 2 got here
+
+- **Target validity** ([`pipeline/target_validity.py`](pipeline/target_validity.py)). At minute
+  resolution, speech rate alone predicts the phase-1 GPT-2 target better than the brain features
+  do (0.305 vs 0.209), and adding the brain to speech rate barely changes it. GPT-2 surprisal,
+  visual complexity and readability do not track replays. The judge does, and it is the target
+  the brain predicts best.
+- **Full brain response** ([`pipeline/vertex_bins.py`](pipeline/vertex_bins.py),
+  [`pipeline/vertex_model.py`](pipeline/vertex_model.py)). Keeping all 20,484 vertices beats the
+  148-parcel average once they are compressed with PCA (paired gain +0.031, 95% CI 0.011–0.049).
+  A network that learns its own projection from the raw vertices overfits and ends up level with
+  speech rate ([`results/vertex_model.json`](results/vertex_model.json),
+  [`results/vertex_controls.json`](results/vertex_controls.json)). Adding words/min to the brain
+  features changes nothing on this target.
+
+### Phase 1 model (superseded)
 
 | Model | Long lectures: median arc r | Time-only | Beats time-only, per lecture | All lectures: median arc r | Per-second R² |
 |---|---|---|---|---|---|
-| **Final:** GPT-2 target, 20 PCs of 148 brain parcels | **0.237** | 0.140 | **65%** | 0.273 | 0.001 |
+| GPT-2 target, 20 PCs of 148 brain parcels | 0.237 | 0.140 | 65% | 0.273 | 0.001 |
 | Report-style: combined label, report's 9 features | 0.171 | 0.155 | 65% | 0.263 | 0.029 |
 
-Repeated cross-validation over all 312 lectures (5 folds × 3 repeats) gives the same picture:
-0.255 ± 0.006 on long lectures for the final configuration against 0.137 for time-only
-([`results/cv_summary.json`](results/cv_summary.json)).
-
-**Reading it honestly.** The model recovers part of the timing of a lecture's harder and easier
-stretches, clearly better than chance (about 0.05) and better than position alone on two thirds of
-long lectures. It does not recover the size of the swings, and per-second values carry essentially
-no information (R² ≈ 0). Doubling the number of long lectures (82 → 137) did not raise the ceiling,
-so the limit is the inputs (TRIBE run on audio only, a proxy label), not the amount of data.
-
-**Correction (phase 2, December 2026): the GPT-2 signal is mostly speech rate.** Phase 1 never
-compared against a baseline that knows how fast the lecturer speaks. In the same kind of CV at
-minute resolution, words per minute plus position predicts the GPT-2 arc better than the brain
-features do (median arc r 0.305 vs 0.209), and adding the brain to speech rate barely changes it
-(0.310). TRIBE ran on audio only and its output largely encodes speech rate, and GPT-2 surprisal
-falls when speech is fast (r −0.22). So the result above shows that the brain features carry
-speech rate, not that they carry language difficulty. GPT-2 surprisal also does not track where
-viewers replay the video (r ≈ 0). Phase 2 therefore moves to a different target, an open LLM
-judge's per-minute difficulty rating. Replays follow it (r +0.15, the same with speech rate
-removed), and the brain predicts it better than speech rate alone does (0.427 vs 0.389).
-Details: [`pipeline/target_validity.py`](pipeline/target_validity.py),
-[`results/target_validity.json`](results/target_validity.json).
+Phase 1 predicted GPT-2 surprisal per second from parcel features
+([`results/final_metrics.json`](results/final_metrics.json), model in `models/final/`). It never
+compared against speech rate. Phase 2 showed that this baseline explains the result: the signal
+the brain features carried was speech rate, not language difficulty.
 
 ### The original report, reproduced and corrected
 
@@ -114,8 +136,14 @@ YouTube playlists ─ scripts/download_lectures.py ─► MP4 + Whisper transcri
    ├─ pipeline/train.py           faithful replica of the report's models
    ├─ pipeline/experiments.py     feature / target / normalisation grid, arc metric
    ├─ pipeline/cv_eval.py         repeated grouped CV, XGBoost + GRU
-   ├─ pipeline/final_model.py     final model → models/final/
-   └─ pipeline/predict.py         new video → arc.csv + arc.png
+   ├─ pipeline/final_model.py     phase-1 model → models/final/ (superseded)
+   │
+   ├─ pipeline/judge_difficulty.py   LLM judge per transcript minute (Kaggle GPU)      ← target
+   ├─ scripts/fetch_heatmaps.py      YouTube "most replayed" curves (validation)
+   ├─ pipeline/target_validity.py    which target tracks viewers and the brain
+   ├─ pipeline/vertex_bins.py        all vertices → 10 s bins (Kaggle)
+   ├─ pipeline/vertex_model.py       CV of vertex models, frozen test → models/final_v2/
+   └─ pipeline/predict.py            new video → arc.csv + arc.png
 ```
 
 ## Use the model on a lecture
@@ -144,7 +172,10 @@ uv run scripts/verify_build.py                     # diff against the Dataiku ex
 uv run pipeline/train.py --datasets faithful       # reproduce 0.192 / 0.285 / 0.004
 uv run pipeline/build_dataset.py --mode clean
 uv run pipeline/build_dataset.py --mode clean --z whole
-uv run pipeline/final_model.py                     # final model and test-set metrics
+uv run pipeline/final_model.py                     # phase-1 model and test-set metrics
+uv run pipeline/target_validity.py                 # phase 2: target comparison (needs judge scores)
+# phase 2 on Kaggle (scripts/kaggle_notebook.py builds the notebooks):
+#   judge_difficulty -> vertex_bins (CPU) -> vertex_model (GPU; final model + frozen test)
 uv run scripts/export_splits.py                    # every lecture's split and fold, for inspection
 ```
 
@@ -162,9 +193,10 @@ uv run scripts/export_splits.py                    # every lecture's split and f
 
 ## Limitations
 
-- The target is a **proxy**: GPT-2 surprisal of the transcript, not measured cognitive load, and
-  TRIBE's output is a model's prediction of brain activity, not a recording. Its brain signal is
-  largely speech rate (see the correction under Results).
+- The target is a **proxy**: an LLM's rating of each transcript minute, not measured cognitive
+  load, and TRIBE's output is a model's prediction of brain activity, not a recording. TRIBE ran
+  on audio only, so its output is dominated by speech rate; every result here is compared against
+  a speech-rate baseline for that reason.
 - Band labels (LOW / MEDIUM / HIGH) are assigned per playlist, and long lectures come from five
   courses; splits are grouped by lecture, not by course, so the same lecturer can appear on both
   sides.

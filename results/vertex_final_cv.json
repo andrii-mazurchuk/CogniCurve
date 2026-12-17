@@ -1,0 +1,56 @@
+{
+  "setup": {
+    "target": "judge",
+    "set": "final",
+    "repeats": 3,
+    "folds": 5,
+    "lectures": 221,
+    "nets": {
+      "gru:vtx200": {
+        "k": 128,
+        "words": false
+      }
+    },
+    "epochs_used_mean": 13.8,
+    "reference_A4": {
+      "brain_parcel_pcs_xgb": [
+        0.427,
+        0.368
+      ],
+      "words": [
+        0.389,
+        0.316
+      ]
+    }
+  },
+  "results": {
+    "time": {
+      "median_r": 0.347,
+      "long_median_r": 0.237,
+      "n": 221,
+      "n_long": 137
+    },
+    "words": {
+      "median_r": 0.389,
+      "long_median_r": 0.302,
+      "n": 221,
+      "n_long": 137
+    },
+    "xgb:vtx200": {
+      "median_r": 0.497,
+      "long_median_r": 0.382,
+      "n": 221,
+      "n_long": 137,
+      "beats_words": 0.575,
+      "beats_time": 0.606
+    },
+    "gru:vtx200": {
+      "median_r": 0.474,
+      "long_median_r": 0.335,
+      "n": 221,
+      "n_long": 137,
+      "beats_words": 0.557,
+      "beats_time": 0.615
+    }
+  }
+}
